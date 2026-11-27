@@ -1,4 +1,4 @@
-import type { InstanceConfigCallback } from 'shaperone/configure.js'
+import type { ConfigCallback } from 'shaperone'
 import SparqlClient from 'sparql-http-client/ParsingClient.js'
 import type { ComponentDecorator, InstancesSelectEditor } from '@shaperone/core/components.js'
 import type { ComponentConstructor } from '@shaperone/core/models/components/index.js'
@@ -25,7 +25,8 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
   },
 
   decorate(base) {
-    return class InstanceFetchingComponent extends base implements InstancesSelectEditor {
+    const Editor: Pick<typeof base, 'editor' | 'extends'> & (new () => InstancesSelectEditor) = base
+    return class InstanceFetchingComponent extends Editor {
       private loading = false
       private loaded = env().clownface()
 
@@ -49,7 +50,7 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
             // skip non-wikidata resources
             .filter(resource => resource.value.startsWith('http://www.wikidata.org/entity/'))
             // skip resources for which we already have data
-            .filter(resource => !this.loaded.node(resource)
+            .filter(resource => !this.loaded.node(resource.term)
               .out(env().ns.rdfs.label).terms.length)
 
           if (toFetch.length === 0) {
@@ -92,7 +93,7 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
   },
 }
 
-export const configure: InstanceConfigCallback = ({ components }) => {
+export const configure: ConfigCallback = ({ components }) => {
   // register the decorator in the component registry
   components.decorate(WikidataFetchMixin)
 }

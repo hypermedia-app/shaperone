@@ -2,5 +2,5 @@
 . "$(dirname "$0")/_/husky.sh"
 
 npx lint-staged
-npx wsrun -m analyze
+npm run analyze --workspaces --if-present
 git add **/custom-elements.json **/README.md

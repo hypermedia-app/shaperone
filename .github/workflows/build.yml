@@ -29,8 +29,24 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: npm ci
       - run: yarn tsc --noEmit --project tsconfig.build.json
-      - run: yarn build
+      - run: npx wsrun -m --exclude shaperone-stories build
       - run: npx wsrun -m prepack
+
+  storybook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+      - run: npx --workspace shaperone-stories playwright install --with-deps --only-shell chromium
+      - run: npm run --workspace shaperone-stories build
+      - run: npm run --workspace shaperone-stories test:interaction
 
   core-tests:
     runs-on: ubuntu-latest

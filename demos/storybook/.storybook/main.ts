@@ -1,23 +1,19 @@
-import { join, dirname } from 'node:path'
-import { StorybookConfig } from '@storybook/web-components-vite'
-import remarkGfm from 'remark-gfm';
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
+import type { StorybookConfig } from '@storybook/web-components-vite'
+import remarkGfm from 'remark-gfm'
 
-/**
- * This function is used to resolve the absolute path of a package.
- * It is needed in projects that use Yarn PnP or are set up within a monorepo.
- */
-const getAbsolutePath = (value: string) => {
-  return dirname(require.resolve(join(value, 'package.json')))
-}
+const require = createRequire(import.meta.url)
+const packagePath = (name: string) => dirname(require.resolve(`${name}/package.json`))
 
 const config: StorybookConfig = {
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
 
   addons: [
-    getAbsolutePath('@storybook/addon-links'),
-    getAbsolutePath('@storybook/addon-essentials'),
+    packagePath('@storybook/addon-links'),
+    packagePath('@storybook/addon-vitest'),
     {
-      name: '@storybook/addon-docs',
+      name: packagePath('@storybook/addon-docs'),
       options: {
         mdxPluginOptions: {
           mdxCompileOptions: {
@@ -28,17 +24,12 @@ const config: StorybookConfig = {
     },
   ],
 
-  framework: {
-    name: getAbsolutePath('@storybook/web-components-vite'),
-    options: {},
-  },
+  framework: packagePath('@storybook/web-components-vite'),
 
   staticDirs: [
     '../shapes',
     '../../../node_modules/@shoelace-style/',
-    '../_media'
+    '../_media',
   ],
-
-  docs: {},
 }
 export default config

@@ -49,17 +49,13 @@ interface CreateStory {
 }
 
 export function createStory({ name, prefixes, customPrefixes, ...args }: CreateStory) {
-  const defaults = {
+  const defaults: Story = {
     name,
-    args,
-  }
-
-  if (prefixes) {
-    defaults.args.prefixes = prefixes.join(',')
-  }
-
-  if (customPrefixes) {
-    defaults.args.customPrefixes = customPrefixes
+    args: {
+      ...args,
+      ...(prefixes && { prefixes: prefixes.join(',') }),
+      ...(customPrefixes && { customPrefixes }),
+    },
   }
 
   return createStoryObj(defaults)

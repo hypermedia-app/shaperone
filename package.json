@@ -48,7 +48,7 @@
     "ts-node": "^10.9.2",
     "typedoc": "^0.28.4",
     "typescript": "^5.8.3",
-    "vite": "^5.4.11",
+    "vite": "^6.4.6",
     "web-component-analyzer": "^2.0.0",
     "wsrun": "^5.2.4"
   },

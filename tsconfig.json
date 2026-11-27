@@ -30,6 +30,8 @@
   "include": [
     "packages",
     "demos",
+    "demos/storybook/.storybook/*.ts",
+    "demos/storybook/.storybook/*.tsx",
     "karma.conf.js",
     "test-setup.js",
     "test-karma-setup.js",

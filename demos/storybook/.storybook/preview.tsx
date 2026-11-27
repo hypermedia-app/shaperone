@@ -1,30 +1,28 @@
 import '@coreui/coreui/dist/css/coreui.min.css'
 
-import { SyntaxHighlighter } from '@storybook/components'
-import turtle from 'react-syntax-highlighter/dist/esm/languages/prism/turtle.js'
-import { withActions } from '@storybook/addon-actions/decorator'
-import $rdf from '../lib/env.js'
+import { SyntaxHighlighter } from 'storybook/internal/components'
+import turtle from 'react-syntax-highlighter/dist/esm/languages/prism/turtle'
+import React from 'react'
 import stringToStream from 'string-to-stream'
-import { Description, Stories, Subtitle, Title } from '@storybook/blocks'
-import { setBasePath } from '@shoelace-style/shoelace/dist/utilities/base-path.js';
-import process from "process";
-import { Buffer } from "buffer";
-import EventEmitter from "events";
+import { Description, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks'
+import { setBasePath } from '@shoelace-style/shoelace/dist/utilities/base-path.js'
+import process from 'process'
+import { Buffer } from 'buffer'
+import EventEmitter from 'events'
 import * as Shaperone from 'shaperone'
 import onetime from 'onetime'
+import $rdf from '../lib/env.js'
 
 const configure = onetime(() => Shaperone.configure())
 
 SyntaxHighlighter.registerLanguage('turtle', turtle)
 
-setBasePath(window.CONFIG_TYPE === 'DEVELOPMENT' ? '/shoelace/dist' : '/storybook/shoelace/dist');
+setBasePath(new URL('./shoelace/dist', window.location.href).pathname)
 
-window.Buffer = Buffer;
-window.process = process;
-window.EventEmitter = EventEmitter;
+Object.assign(window, { Buffer, process, EventEmitter })
 
 const preview = {
-  tags: ['autodocs'],
+  tags: ['autodocs', '!test'],
   parameters: {
     options: {
       storySort: {
@@ -42,10 +40,8 @@ const preview = {
     controls: {
       disableSaveFromUI: true,
     },
-    actions: {
-      handles: ['foobar'],
-    },
     docs: {
+      codePanel: true,
       toc: {
         headingSelector: 'h1, h2, h3',
       },
@@ -60,9 +56,6 @@ const preview = {
     },
 
   },
-  decorators: [
-    withActions,
-  ],
   loaders: [async ({ args }: Record<any, any>) => {
     let shapes = $rdf.clownface()
     if (args.shapes) {
@@ -71,7 +64,7 @@ const preview = {
           .import($rdf.formats.parsers.import('text/turtle', stringToStream(args.shapes))!),
       })
 
-      if(args.shape) {
+      if (args.shape) {
         shapes = shapes.namedNode(args.shape)
       }
     }
@@ -84,11 +77,8 @@ const preview = {
       })
     }
 
-    return {
-      shapes,
-      data,
-      _: configure()
-    }
+    await configure()
+    return { shapes, data }
   }],
 }
 

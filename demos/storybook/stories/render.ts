@@ -1,6 +1,5 @@
 import type { GraphPointer } from 'clownface'
-import type { WebComponentsRenderer } from '@storybook/web-components'
-import type { ArgsStoryFn } from '@storybook/csf'
+import type { StoryObj } from '@storybook/web-components'
 import { html } from 'lit'
 
 import '../lib/shaperone-demo.js'
@@ -16,7 +15,7 @@ interface Args {
   debug?: boolean
 }
 
-const render: ArgsStoryFn<WebComponentsRenderer, Args> = function ({ focusNode, prefixes, customPrefixes = {}, debug, ...raw }: Args, { loaded: { shapes, data, configure } }) {
+const render: NonNullable<StoryObj<Args>['render']> = ({ focusNode, prefixes, customPrefixes = {}, debug, ...raw }, { loaded: { shapes, data, configure } }) => {
   let resource: GraphPointer | undefined
   if (focusNode) {
     resource = data.namedNode(focusNode)

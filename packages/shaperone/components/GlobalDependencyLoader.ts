@@ -10,8 +10,9 @@ export interface ComponentWithDependencies {
 
 type Constructor<T extends LitElement> = new (...args: unknown[]) => T
 
-export function GlobalDependencyLoader<T extends LitElement>(Base: LitElementConstructor): Constructor<T & ComponentWithDependencies> {
-  class WithDependencies extends Base implements ComponentWithDependencies {
+export function GlobalDependencyLoader<T extends LitElement>(Base: LitElementConstructor & { prototype: T }): Constructor<T & ComponentWithDependencies> {
+  const LitBase: LitElementConstructor = Base
+  class WithDependencies extends LitBase implements ComponentWithDependencies {
     @state()
     private ready = false
 

@@ -1,4 +1,7 @@
 import type { StoryObj as Story } from '@storybook/web-components'
+import { expect, userEvent, waitFor } from 'storybook/test'
+import { schema } from '@tpluscode/rdf-ns-builders'
+import type { ShaperoneForm } from 'shaperone'
 import firstLast from '../shapes/simple/first-last.ttl?raw'
 import unrestricted from '../shapes/simple/unrestricted.ttl?raw'
 import johnDoe from '../data/simple/john-doe.ttl?raw'
@@ -33,12 +36,36 @@ export const EmptyDataGraph: Story = {
  */
 export const DataGraph: Story = {
   name: 'Existing data graph',
+  tags: ['test'],
   args: {
     shapes: firstLast,
     data: johnDoe,
     focusNode: 'http://example.org/john',
   },
   render,
+  async play({ canvasElement }) {
+    const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
+    const firstName = await waitFor(() => {
+      const group = form.shadowRoot?.querySelector('sh1-focus-node')
+        ?.shadowRoot?.querySelector('sh1-group')
+      const fields = group?.shadowRoot?.querySelectorAll('sh1-property') ?? []
+      const inputs = Array.from(fields, field => field.shadowRoot?.querySelector('sh1-object')
+        ?.shadowRoot?.querySelector('dash-text-field')?.shadowRoot?.querySelector('input'))
+      const input = inputs.find(input => input?.value === 'John')
+      if (!input) {
+        throw new Error('The first-name editor did not render with its RDF value')
+      }
+      return input
+    })
+
+    await userEvent.type(firstName, 'Jane', {
+      initialSelectionStart: 0,
+      initialSelectionEnd: firstName.value.length,
+    })
+    await userEvent.tab()
+
+    await waitFor(() => expect(form.resource?.out(schema.givenName).value).toBe('Jane'))
+  },
 }
 
 /**
