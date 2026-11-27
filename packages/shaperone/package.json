@@ -26,15 +26,17 @@
     "@open-wc/scoped-elements": "^3.0.5",
     "@rdfine/shacl": "^0.10.5",
     "@rdfjs-elements/lit-helpers": "^0.3.11",
-    "@tpluscode/rdf-ns-builders": "^5",
     "@tpluscode/rdfine": "^0.7.9",
     "@webcomponents/scoped-custom-element-registry": "^0.0.9",
-    "@zazuko/env": "^3",
+    "@zazuko/env": "^3.0.6",
     "concat-merge": "^1.0.3",
     "is-graph-pointer": "^2.1.0",
     "lit": "^3",
     "onetime": "^5.1.2",
     "p-debounce": "^4.0.0"
+  },
+  "peerDependencies": {
+    "@tpluscode/rdf-ns-builders": ">=5"
   },
   "devDependencies": {
     "@captaincodeman/rdx": "^1.0.0-rc.8",

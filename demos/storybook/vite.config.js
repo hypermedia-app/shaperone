@@ -9,6 +9,7 @@ export default {
   resolve: {
     alias: {
       stream: 'readable-stream',
+      'node:stream': 'readable-stream',
       zlib: 'browserify-zlib',
       util: 'util',
     },

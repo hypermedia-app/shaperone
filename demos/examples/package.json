@@ -13,7 +13,7 @@
     "@fortawesome/free-solid-svg-icons": "^5.15.1",
     "@shaperone/core": "0.12.1",
     "shaperone": "0.8.1",
-    "@zazuko/env": "^3",
+    "@zazuko/env": "^3.0.6",
     "@rdfjs-elements/lit-helpers": "^0.3.11",
     "@zazuko/prefixes": "^2.2.0",
     "is-graph-pointer": "^2",

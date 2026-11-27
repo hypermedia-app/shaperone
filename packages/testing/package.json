@@ -11,7 +11,7 @@
     "@rdfine/shacl": "^0.10.6",
     "@tpluscode/rdfine": "^0.7.11",
     "@tpluscode/rdf-ns-builders": "^5",
-    "@zazuko/env": "^3",
+    "@zazuko/env": "^3.0.6",
     "deepmerge": "^4.2.2",
     "is-graph-pointer": "^2.2.0",
     "sinon": "^19.0.2",

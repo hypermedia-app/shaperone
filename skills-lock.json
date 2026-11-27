@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "core": {
+      "source": "@zazuko/env-core",
+      "sourceType": "node_modules",
+      "skillPath": "skills/core/SKILL.md",
+      "version": "1.1.5",
+      "computedHash": "efd679514a0516ae8080eef68428a9da21f0ecbf88246ab05a434146fc251ff6"
+    },
+    "env": {
+      "source": "@zazuko/env",
+      "sourceType": "node_modules",
+      "skillPath": "skills/env/SKILL.md",
+      "version": "3.0.6",
+      "computedHash": "5249729f6129e68df358784365c81adbae504dbb39567158cd3c23201fb8bf1f"
+    }
+  }
+}

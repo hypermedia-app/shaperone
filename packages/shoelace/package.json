@@ -19,14 +19,16 @@
     "@rdfine/shacl": "^0.10.5",
     "@rdfjs-elements/lit-helpers": "^0.3.11",
     "@shoelace-style/shoelace": "^2.15.0",
-    "@tpluscode/rdf-ns-builders": "^5",
     "is-graph-pointer": "^2.1.0",
     "lit": "^3",
     "p-debounce": "^4"
   },
+  "peerDependencies": {
+    "@tpluscode/rdf-ns-builders": ">=5"
+  },
   "devDependencies": {
     "@open-wc/testing": "^4.0.0",
-    "@zazuko/env": "^3",
+    "@zazuko/env": "^3.0.6",
     "@shaperone/testing": "*"
   },
   "repository": "https://github.com/hypermedia-app/shaperone",
