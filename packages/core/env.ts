@@ -2,6 +2,7 @@ import type { Environment } from '@rdfjs/environment/Environment.js'
 import type { DerivedEnvironment } from '@zazuko/env-core'
 import E from '@zazuko/env-core'
 import type { DatasetFactoryExt } from '@zazuko/env/lib/DatasetFactoryExt.js'
+import $rdf from '@zazuko/env/web.js'
 import type ClownfaceFactory from 'clownface/Factory.js'
 import type { DataFactory, DatasetCoreFactory } from '@rdfjs/types'
 import type NsBuildersFactory from '@tpluscode/rdf-ns-builders'
@@ -33,27 +34,15 @@ export type ShaperoneEnvironment = DerivedEnvironment<
 Environment<Sh1NamespaceFactory | RdfineFactory | ShFactory | ConstantsFactory | DatasetFactoryExt>,
 RequiredEnvironment>
 
-let instance: ShaperoneEnvironment
-
-export function setEnv(parent: RequiredEnvironment) {
-  let newEnv: ShaperoneEnvironment
-
-  if (isShaperoneEnvironment(parent)) {
-    newEnv = parent
-  } else {
-    newEnv = new E([Sh1NamespaceFactory, ConstantsFactory, RdfineFactory, ShFactory], { parent }) as ShaperoneEnvironment
-  }
+export function create(parent: RequiredEnvironment) {
+  const newEnv: ShaperoneEnvironment = new E([Sh1NamespaceFactory, ConstantsFactory, RdfineFactory, ShFactory], { parent }) as ShaperoneEnvironment
 
   newEnv.rdfine().factory.addMixin(PropertyShapeEx)
   deps.forEach((mixin) => {
     newEnv.rdfine().factory.addMixin(mixin)
   })
 
-  instance = newEnv
+  return newEnv
 }
 
-function isShaperoneEnvironment(env: RequiredEnvironment): env is ShaperoneEnvironment {
-  return 'sh1' in env.ns
-}
-
-export default () => instance
+export default create($rdf)

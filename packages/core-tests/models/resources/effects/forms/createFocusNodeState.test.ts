@@ -5,7 +5,6 @@ import type { AnyPointer } from 'clownface'
 import { rdf, schema } from '@tpluscode/rdf-ns-builders'
 import type { RecursivePartial } from '@shaperone/testing'
 import { testStore } from '@shaperone/testing/models/form.js'
-import type { Term } from '@rdfjs/types'
 import createFocusNodeState from '@shaperone/core/models/resources/effects/forms/createFocusNodeState.js'
 import type { Store } from '@shaperone/core/state'
 import type { FormState } from '@shaperone/core/models/forms'
@@ -129,8 +128,8 @@ describe('models/resources/effects/forms/createFocusNodeState', () => {
       })
 
       // then
-      expect(focusNode.out(schema.knows).out(rdf.type).terms)
-        .containAll((type: Term) => type.equals(schema.Person))
+      const types = focusNode.out(schema.knows).out(rdf.type).terms
+      expect(types.every(type => type.equals(schema.Person))).to.be.true
     })
 
     it('does not add rdf:type to named node children', () => {

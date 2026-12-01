@@ -6,20 +6,19 @@ import { sh } from '@tpluscode/rdf-ns-builders'
 import { hideProperty, showProperty } from '@shaperone/core/models/forms/reducers/properties.js'
 import type { Store } from '@shaperone/core/state/index.js'
 import type { FocusNode } from '@shaperone/core/index.js'
-import type { PropertyState } from '@shaperone/core/models/forms/index.js'
 
-describe('@shaperone/core/models/forms/reducers/properties', () => {
+describe('@shaperone/core/models/forms/reducers/properties', function() {
   let store: Store
 
   let focusNode: FocusNode
 
-  beforeEach(() => {
+  beforeEach(function() {
     store = testStore()
     focusNode = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode()
   })
 
-  describe('hideProperty', () => {
-    it('hides property shape itself', () => {
+  describe('hideProperty', function() {
+    it('hides property shape itself', function() {
       // given
       const property = testPropertyState()
       store.getState().form.focusNodes = testFocusNodeState(focusNode, {
@@ -33,7 +32,7 @@ describe('@shaperone/core/models/forms/reducers/properties', () => {
       expect(after.focusNodes[focusNode.value].properties[0].hidden).to.be.true
     })
 
-    it('hides property shapes of given node shape', () => {
+    it('hides property shapes of given node shape', function() {
       // given
       const shape = blankNode()
         .addOut(sh.property)
@@ -47,12 +46,12 @@ describe('@shaperone/core/models/forms/reducers/properties', () => {
       const after = hideProperty(store.getState().form, { focusNode, shape: $rdf.rdfine.sh.NodeShape(shape) })
 
       // then
-      expect(after.focusNodes[focusNode.value].properties).to.containAll((shape: PropertyState) => shape.hidden)
+      expect(after.focusNodes[focusNode.value].properties.every(shape => shape.hidden)).to.be.true
     })
   })
 
-  describe('showProperty', () => {
-    it('show property shape itself', () => {
+  describe('showProperty', function() {
+    it('show property shape itself', function() {
       // given
       const property = testPropertyState(blankNode(), {
         hidden: true,
@@ -68,7 +67,7 @@ describe('@shaperone/core/models/forms/reducers/properties', () => {
       expect(after.focusNodes[focusNode.value].properties[0].hidden).to.be.false
     })
 
-    it('show property shapes of given node shape', () => {
+    it('show property shapes of given node shape', function() {
       // given
       const shape = blankNode()
         .addOut(sh.property)
@@ -82,7 +81,7 @@ describe('@shaperone/core/models/forms/reducers/properties', () => {
       const after = showProperty(store.getState().form, { focusNode, shape: $rdf.rdfine.sh.NodeShape(shape) })
 
       // then
-      expect(after.focusNodes[focusNode.value].properties).to.containAll((shape: PropertyState) => !shape.hidden)
+      expect(after.focusNodes[focusNode.value].properties.every(shape => !shape.hidden)).to.be.true
     })
   })
 })

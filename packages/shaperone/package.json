@@ -32,6 +32,7 @@
     "concat-merge": "^1.0.3",
     "is-graph-pointer": "^2.1.0",
     "lit": "^3",
+    "lit-rdf": "^0.4.3",
     "onetime": "^5.1.2",
     "p-debounce": "^4.0.0"
   },

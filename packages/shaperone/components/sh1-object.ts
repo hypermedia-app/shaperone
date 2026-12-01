@@ -4,7 +4,8 @@ import { property } from 'lit/decorators.js'
 import type { FocusNodeState, PropertyObjectState, PropertyState } from '@shaperone/core/models/forms/index.js'
 import { dash, sh } from '@tpluscode/rdf-ns-builders'
 import { isResource } from 'is-graph-pointer'
-import env from '@shaperone/core/env.js'
+import type { ShaperoneEnvironment } from '@shaperone/core/env.js'
+import { Environment } from 'lit-rdf/controllers.js'
 import { spread } from '@open-wc/lit-helpers'
 import type { NamedNode } from '@rdfjs/types'
 import * as staticLit from 'lit/static-html.js'
@@ -12,6 +13,8 @@ import ShaperoneElementBase from './ShaperoneElementBase.js'
 import { getEditorTagName } from './editor.js'
 
 export class Sh1Object extends ShaperoneElementBase {
+  private readonly environment = new Environment<ShaperoneEnvironment>(this)
+
   static get styles() {
     return css`
       :host {
@@ -136,7 +139,7 @@ export class Sh1Object extends ShaperoneElementBase {
     if (editor.equals(dash.DetailsEditor)) {
       const overrideShape = this.object.overrides?.out(sh.node)
       const detailsShape = isResource(overrideShape)
-        ? env().rdfine.sh.NodeShape(overrideShape)
+        ? this.environment.value.rdfine.sh.NodeShape(overrideShape)
         : this.property.shape.node
 
       let focusNodeState: FocusNodeState | undefined

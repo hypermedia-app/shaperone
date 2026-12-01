@@ -8,9 +8,9 @@ import type { FocusNode } from '@shaperone/core'
 import type { RdfResource } from '@tpluscode/rdfine'
 import type { AnyPointer, GraphPointer } from 'clownface'
 import type { NodeShape } from '@rdfine/shacl'
-import type { ShaperoneEnvironment } from '@shaperone/core/env.js'
-import getEnv from '@shaperone/core/env.js'
+import defaultEnv from '@shaperone/core/env.js'
 import { ScopedElementsMixin } from '@open-wc/scoped-elements/lit-element.js'
+import { provideEnvironment } from 'lit-rdf/mixins.js'
 import onetime from 'onetime'
 import { ensureEventTarget } from './lib/eventTarget.js'
 import type { State } from './store.js'
@@ -57,7 +57,7 @@ const registry: unique symbol = Symbol('custom elements registry')
  * Such setup will render a very basic and unstyled form using native browser input elements and no specific layout.
  * Check the main documentation page for instructions on customizing the form's rendering.
  */
-export class ShaperoneForm extends ScopedElementsMixin(connect(store, LitElement)) {
+export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connect(store, LitElement)), defaultEnv) {
   declare dispatch: ReturnType<typeof store>['dispatch']
 
   private [resourceSymbol]?: FocusNode
@@ -94,15 +94,6 @@ export class ShaperoneForm extends ScopedElementsMixin(connect(store, LitElement
   private [shapes]: NodeShape[] = []
 
   /**
-   * Gets the RDF/JS environment
-   *
-   * @readonly
-   */
-  get env(): ShaperoneEnvironment {
-    return getEnv()
-  }
-
-  /**
    * Gets the state of the DASH editors model
    *
    * @readonly
@@ -133,7 +124,7 @@ export class ShaperoneForm extends ScopedElementsMixin(connect(store, LitElement
 
   protected firstUpdated(_changedProperties: PropertyValues) {
     if (!this.resource) {
-      this.resource = this.env.clownface().namedNode('')
+      this.resource = this.rdf.clownface().namedNode('')
     }
   }
 
@@ -183,7 +174,7 @@ export class ShaperoneForm extends ScopedElementsMixin(connect(store, LitElement
    */
   get value(): RdfResource | null {
     if (this.resource) {
-      return this.env.rdfine().factory.createEntity(this.resource)
+      return this.rdf.rdfine().factory.createEntity(this.resource)
     }
 
     return null

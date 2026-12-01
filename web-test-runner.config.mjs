@@ -1,8 +1,11 @@
+import { createRequire } from 'node:module'
+import { dirname } from 'node:path'
 import { esbuildPlugin } from '@web/dev-server-esbuild'
 import { fromRollup } from '@web/dev-server-rollup'
 import commonjs from '@rollup/plugin-commonjs'
 import { puppeteerLauncher } from '@web/test-runner-puppeteer'
 import { polyfill } from '@web/dev-server-polyfill'
+import { build } from 'esbuild'
 
 const immer = {
   resolveImport({ source }) {
@@ -25,6 +28,37 @@ const rdx = {
   }
 }
 
+const requireFromShaperone = createRequire(new URL('./packages/shaperone/package.json', import.meta.url))
+const rdfLiteralUrl = '/web_modules/rdf-literal.js'
+let rdfLiteralBundle
+
+const rdfLiteral = {
+  name: 'rdf-literal-browser-bundle',
+  resolveImport({ source }) {
+    if (source === 'rdf-literal') return rdfLiteralUrl
+  },
+  async serve({ path }) {
+    if (path !== rdfLiteralUrl) return
+
+    // Expose fromRdf as a native ESM export and convert the internal CommonJS modules together.
+    rdfLiteralBundle ??= build({
+      stdin: {
+        contents: `const rdfLiteral = require('rdf-literal')
+export const { fromRdf } = rdfLiteral
+export default rdfLiteral`,
+        resolveDir: dirname(requireFromShaperone.resolve('lit-rdf/sort.js')),
+      },
+      bundle: true,
+      format: 'esm',
+      platform: 'browser',
+      write: false,
+    })
+
+    const { outputFiles: [file] } = await rdfLiteralBundle
+    return { body: file.text, type: 'js' }
+  },
+}
+
 const config = {
   groups: [
     { name: 'hydra', files: 'packages/hydra/test/**/*.test.ts' },
@@ -42,6 +76,7 @@ const config = {
     esbuildPlugin({ ts: true, js: true, target: 'auto', tsconfig: 'tsconfig.json' }),
     immer,
     rdx,
+    rdfLiteral,
     fromRollup(commonjs)({
       exclude: [
         '**/node_modules/@open-wc/**/*',
