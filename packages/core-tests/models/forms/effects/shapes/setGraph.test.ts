@@ -11,7 +11,7 @@ const ex = $rdf.namespace('http://example.com/')
 describe('models/forms/effects/shapes/setGraph', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

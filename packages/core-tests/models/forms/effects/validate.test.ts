@@ -9,7 +9,7 @@ import { validate } from '@shaperone/core/models/forms/effects/validate.js'
 describe('@shaperone/core/models/forms/effects/validate', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

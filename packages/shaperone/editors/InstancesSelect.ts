@@ -28,7 +28,8 @@ export default class extends EnumSelect implements InstancesSelectEditor {
     const { selectedIndex } = e.target
     if (selectedIndex === 0) {
       this.clear()
-    } else {
+    }
+    else {
       this.selected = this.choices[(e.target).selectedIndex - 1]
       this.setValue(this.selected?.term)
     }
@@ -40,7 +41,8 @@ export default class extends EnumSelect implements InstancesSelectEditor {
       this.choices = property.pointer.any()
         .has(rdf.type, property.class.id)
         .toArray()
-    } else {
+    }
+    else {
       this.choices = []
     }
   }

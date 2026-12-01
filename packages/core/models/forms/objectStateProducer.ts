@@ -2,8 +2,8 @@ import type { Draft } from 'immer'
 import { produce } from 'immer'
 import type { PropertyShape } from '@rdfine/shacl'
 import type { Term } from '@rdfjs/types'
-import type { FormState, PropertyState } from './index.js'
 import type { FocusNode } from '../../index.js'
+import type { FormState, PropertyState } from './index.js'
 
 interface Params {
   focusNode: FocusNode
@@ -19,7 +19,8 @@ export function objectStateProducer<T extends Params>(mutate: (draft: Draft<Form
     let focusNodeState
     if (params.parentShape) {
       focusNodeState = draft.detailNodes[`${params.focusNode.value}/${params.parentShape.value}`]
-    } else {
+    }
+    else {
       focusNodeState = draft.focusNodes[params.focusNode.value]
     }
     const propertyState = focusNodeState?.properties.find(p => p.shape.equals(params.property))

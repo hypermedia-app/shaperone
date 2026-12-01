@@ -9,7 +9,7 @@ import type { FocusNode } from '@shaperone/core/index.js'
 import type { FormState } from '@shaperone/core/models/forms/index.js'
 import { propertyShape } from '@shaperone/testing/util.js'
 
-describe('core/models/forms/reducers/selectEditor', () => {
+describe('core/models/forms/reducers/selectEditor', function () {
   let store: Store
   let focusNode: FocusNode
   let formState: {
@@ -17,13 +17,13 @@ describe('core/models/forms/reducers/selectEditor', () => {
     focusStack: FormState['focusStack']
   }
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
     focusNode = $rdf.clownface().blankNode('baz')
     formState = store.getState().form
   })
 
-  it('updates object state', () => {
+  it('updates object state', function () {
     // given
     const property = propertyShape()
     formState.focusNodes[focusNode.value] = {

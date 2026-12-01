@@ -53,9 +53,11 @@ function createResourceNode(property: PropertyShape, nodeKind: Term, focusNode: 
 
   if (nodeKind.equals(sh.IRI)) {
     resourceNode = createNewUri(property, focusNode, uriStart)
-  } else if (uriStart && nodeKind.equals(sh.BlankNodeOrIRI)) {
+  }
+  else if (uriStart && nodeKind.equals(sh.BlankNodeOrIRI)) {
     resourceNode = createNewUri(property, focusNode, uriStart)
-  } else if (nodeKind.equals(sh.IRIOrLiteral)) {
+  }
+  else if (nodeKind.equals(sh.IRIOrLiteral)) {
     if (!uriStart) {
       return null
     }

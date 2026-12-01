@@ -1,8 +1,8 @@
 import type { GraphPointer } from 'clownface'
 
 export function deleteOrphanedSubgraphs(roots: GraphPointer[]): void {
-  const nextChildren =
-    roots.reduce<GraphPointer[]>((previous, child) => {
+  const nextChildren
+    = roots.reduce<GraphPointer[]>((previous, child) => {
       if (child.term.termType !== 'BlankNode') {
         return previous
       }

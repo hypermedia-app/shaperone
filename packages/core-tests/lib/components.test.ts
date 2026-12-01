@@ -8,7 +8,7 @@ import rdf from '@shaperone/testing/env.js'
 
 describe('core/lib/components', () => {
   describe('sort', () => {
-    it('sorts by rdf:label by default', () => {
+    it('sorts by rdf:label by default', function () {
       // given
       const shape = rdf.rdfine.sh.PropertyShape(blankNode())
       const resources = [
@@ -24,7 +24,7 @@ describe('core/lib/components', () => {
       expect(result.map(r => r.term)).to.deep.equal([ex.first, ex.second, ex.last])
     })
 
-    it('sorts by rdf:label when sh1:orderBy is not a list', () => {
+    it('sorts by rdf:label when sh1:orderBy is not a list', function () {
       // given
       const shape = rdf.rdfine.sh.PropertyShape(blankNode().addOut(rdf.ns.sh1.orderBy, 'wrong'))
       const resources = [
@@ -40,7 +40,7 @@ describe('core/lib/components', () => {
       expect(result.map(r => r.term)).to.deep.equal([ex.first, ex.second, ex.last])
     })
 
-    it('sorts by shape-annotated predicates', () => {
+    it('sorts by shape-annotated predicates', function () {
       // given
       const shape = rdf.rdfine.sh.PropertyShape(blankNode().addList(rdf.ns.sh1.orderBy, [schema.name]))
       const resources = [
@@ -56,7 +56,7 @@ describe('core/lib/components', () => {
       expect(result.map(r => r.term)).to.deep.equal([ex.first, ex.second, ex.last])
     })
 
-    it('sorts by a sequence of shape-annotated predicates', () => {
+    it('sorts by a sequence of shape-annotated predicates', function () {
       // given
       const shape = rdf.rdfine.sh.PropertyShape(blankNode().addList(rdf.ns.sh1.orderBy, [skos.prefLabel, skos.altLabel]))
       const resources = [
@@ -72,7 +72,7 @@ describe('core/lib/components', () => {
       expect(result.map(r => r.term)).to.deep.equal([ex.first, ex.second, ex.last])
     })
 
-    it('sorts by IRI when there are no predicates', () => {
+    it('sorts by IRI when there are no predicates', function () {
       // given
       const shape = rdf.rdfine.sh.PropertyShape(blankNode())
       const resources = [

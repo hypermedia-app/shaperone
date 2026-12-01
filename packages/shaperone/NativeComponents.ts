@@ -38,8 +38,8 @@ export const editors: Array<ComponentConstructor> = [
 
 export const layoutComponents: LayoutElements = {
   'focus-node': Sh1FocusNode,
-  property: Sh1Property,
-  object: Sh1Object,
-  group: Sh1Group,
-  button: Sh1Button,
+  'property': Sh1Property,
+  'object': Sh1Object,
+  'group': Sh1Group,
+  'button': Sh1Button,
 }

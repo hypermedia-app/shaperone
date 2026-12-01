@@ -22,10 +22,10 @@ const immer = {
 
 const rdx = {
   resolveImport({ source }) {
-    if(/@captaincodeman\/rdx/.test(source)) {
+    if (/@captaincodeman\/rdx/.test(source)) {
       return '/packages/rdx/src/index.ts'
     }
-  }
+  },
 }
 
 const requireFromShaperone = createRequire(new URL('./packages/shaperone/package.json', import.meta.url))
@@ -83,13 +83,13 @@ const config = {
         '**/node_modules/chai/**/*',
         '**/node_modules/chai-dom/**/*',
         '**/node_modules/sinon-chai/**/*',
-      ]
+      ],
     }),
     polyfill({
       scopedCustomElementRegistry: true,
     }),
   ],
-};
+}
 
 if (process.env.CI) {
   config.browsers = [

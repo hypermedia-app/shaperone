@@ -14,7 +14,7 @@ import { blankNode } from '@shaperone/testing/nodeFactory.js'
 describe('models/forms/effects/addObject', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 
@@ -101,7 +101,7 @@ describe('models/forms/effects/addObject', () => {
     })
   })
 
-  context('with overrides', () => {
+  context('with overrides', function () {
     it('sets selected editor', () => {
       // given
       const property = propertyShape({

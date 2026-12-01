@@ -41,7 +41,7 @@ function valuePlaceholder(this: ShaperoneEnvironment, shape: PropertyShape): Gra
   }
 }
 
-export function matchSingleEditors(this: EditorsState, { shape, ...rest }: { shape: PropertyShape; object?: GraphPointer }): SingleEditorMatch[] {
+export function matchSingleEditors(this: EditorsState, { shape, ...rest }: { shape: PropertyShape, object?: GraphPointer }): SingleEditorMatch[] {
   const singleEditors = Object.values(this.singleEditors).reduce<Map<NamedNode, SingleEditor>>(toDefined, env().termMap())
 
   const object = rest.object || valuePlaceholder.bind(env())(shape)

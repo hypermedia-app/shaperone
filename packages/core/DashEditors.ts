@@ -52,18 +52,18 @@ export const textFieldWithLang: SingleEditor = {
     const singleLine = shape.pointer.out(dash.singleLine).term
 
     if (
-      valueDatatype?.equals(rdf.langString) ||
-      (
-        shape.permitsDatatype(rdf.langString) &&
-        shape.permitsDatatype(xsd.string)
+      valueDatatype?.equals(rdf.langString)
+      || (
+        shape.permitsDatatype(rdf.langString)
+        && shape.permitsDatatype(xsd.string)
       )
     ) {
       return 11
     }
 
     if (
-      !singleLine?.equals(env().constant.FALSE) &&
-      shape.permitsDatatype(rdf.langString)
+      !singleLine?.equals(env().constant.FALSE)
+      && shape.permitsDatatype(rdf.langString)
     ) {
       return 5
     }
@@ -127,9 +127,9 @@ export const textAreaWithLang: SingleEditor = {
     }
 
     if (
-      valueDatatype?.equals(rdf.langString) ||
-      shape.permitsDatatype(rdf.langString) ||
-      shape.permitsDatatype(xsd.string)
+      valueDatatype?.equals(rdf.langString)
+      || shape.permitsDatatype(rdf.langString)
+      || shape.permitsDatatype(xsd.string)
     ) {
       return 5
     }
@@ -252,9 +252,9 @@ export const booleanSelectEditor: SingleEditor = {
     }
 
     const acceptsLiterals = nodeKind && (
-      nodeKind.equals(NodeKindEnum.BlankNodeOrLiteral) ||
-      nodeKind.equals(NodeKindEnum.IRIOrLiteral) ||
-      nodeKind.equals(NodeKindEnum.Literal)
+      nodeKind.equals(NodeKindEnum.BlankNodeOrLiteral)
+      || nodeKind.equals(NodeKindEnum.IRIOrLiteral)
+      || nodeKind.equals(NodeKindEnum.Literal)
     )
 
     if (acceptsLiterals && !datatype) {

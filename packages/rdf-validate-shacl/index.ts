@@ -10,7 +10,7 @@ interface Validate extends Validator {
 }
 
 function create<T extends RDF.DataFactory & RDF.DatasetCoreFactory>(options?: Options<T>) {
-  return async function (shapesGraph: RDF.DatasetCore, dataGraph: RDF.DatasetCore): Promise<{ term: RDF.Term; dataset: RDF.DatasetCore }> {
+  return async function (shapesGraph: RDF.DatasetCore, dataGraph: RDF.DatasetCore): Promise<{ term: RDF.Term, dataset: RDF.DatasetCore }> {
     const Validator = (await import('rdf-validate-shacl')).default
 
     const validator = new Validator(shapesGraph, options)

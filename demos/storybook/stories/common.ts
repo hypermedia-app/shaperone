@@ -3,8 +3,8 @@ import { merge } from 'ts-deepmerge'
 import type { ConfigCallback } from 'shaperone/configure.js'
 import type { TurtleTemplateResult } from '@tpluscode/rdf-string'
 import type { NamedNode } from '@rdfjs/types'
-import { render } from './render.js'
 import groups from '../shapes/groups.ttl?raw'
+import { render } from './render.js'
 
 interface StoryFactory {
   (configure?: ConfigCallback, overrides?: Partial<Omit<Story, 'render' | 'loaders'>>): Story

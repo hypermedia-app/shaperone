@@ -5,7 +5,7 @@ import type { FocusNode } from '../../../index.js'
 import { initialiseFocusNode } from '../lib/stateBuilder.js'
 import { matchShapes } from '../../shapes/lib/index.js'
 
-type StackAction = {appendToStack?: true} | {replaceStack?: true}
+type StackAction = { appendToStack?: true } | { replaceStack?: true }
 
 export type Params = {
   focusNode: FocusNode
@@ -15,7 +15,7 @@ export type Params = {
 export function createFocusNodeState(store: Store) {
   const dispatch = store.getDispatch()
 
-  return ({ focusNode, shape, ...rest } : Params) => {
+  return ({ focusNode, shape, ...rest }: Params) => {
     const { form: state, editors, shapes, components } = store.getState()
 
     const focusNodeState = initialiseFocusNode({
@@ -40,7 +40,7 @@ export interface CreateDetailsNodeStateParams {
 export function createDetailsNodeState(store: Store) {
   const dispatch = store.getDispatch()
 
-  return ({ propertyShape, focusNode, shape } : CreateDetailsNodeStateParams) => {
+  return ({ propertyShape, focusNode, shape }: CreateDetailsNodeStateParams) => {
     const { form, editors, shapes, components } = store.getState()
 
     const state = initialiseFocusNode({

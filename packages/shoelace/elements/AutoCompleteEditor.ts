@@ -109,7 +109,8 @@ export default class extends ShoelaceLoader(AutoCompleteBase) implements AutoCom
     if (_changedProperties.has('loading')) {
       if (this.loading) {
         this._menu.hide()
-      } else if (this._hasFocus) {
+      }
+      else if (this._hasFocus) {
         this._menu.show()
       }
     }

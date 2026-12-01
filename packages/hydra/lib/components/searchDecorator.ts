@@ -35,7 +35,7 @@ interface SearchDecoratedEditor {
    * @param property
    * @returns An [rdfine](https://npm.im/@tpluscode/rdfine) instance or null if property does not have a `hydra:search` template
    */
-  searchTemplate?: ({ env, property }: { env: ShaperoneEnvironment; property:PropertyState}) => IriTemplate | undefined
+  searchTemplate?: ({ env, property }: { env: ShaperoneEnvironment, property: PropertyState }) => IriTemplate | undefined
 }
 
 declare module '@shaperone/core/components.js' {
@@ -105,7 +105,8 @@ function getSearchUri(env: ShaperoneEnvironment, searchTemplate: IriTemplate | u
         if (freetextQuery) {
           variables.addOut(hydra.freetextQuery, freetextQuery)
         }
-      } else {
+      }
+      else {
         let path = mapping.pointer.out(sh.path)
         if (!path.term) {
           path = property.pointer

@@ -36,13 +36,15 @@ export async function configure(first?: RequiredEnvironment | ConfigCallback, se
 
   if (typeof first === 'function') {
     userConfigure = first
-  } else {
+  }
+  else {
     env = first
     userConfigure = second
   }
   if (env) {
     setEnvOnce(env)
-  } else {
+  }
+  else {
     const zazukoEnv = await import('@zazuko/env/web.js')
     setEnvOnce(zazukoEnv.default as unknown as RequiredEnvironment)
   }

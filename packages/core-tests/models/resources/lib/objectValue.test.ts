@@ -16,7 +16,7 @@ import type { Dataset } from '@zazuko/env/lib/Dataset.js'
 describe('core/models/resources/lib/defaultValue', () => {
   let editorMeta: AnyPointer<AnyContext, Dataset>
 
-  beforeEach(() => {
+  beforeEach(function () {
     editorMeta = $rdf.clownface()
   })
 

@@ -99,7 +99,7 @@ export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connec
    * @readonly
    */
   @property({ type: Object })
-    editors!: State['editors']
+  editors!: State['editors']
 
   /**
    * Gets the state of the editor components
@@ -107,7 +107,7 @@ export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connec
    * @readonly
    */
   @property({ type: Object })
-    components!: State['components']
+  components!: State['components']
 
   /**
    * Disables the ability to change object editors. Only the one with [highest score](http://datashapes.org/forms.html#score) will be rendered
@@ -115,7 +115,7 @@ export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connec
    * @attr no-editor-switches
    */
   @property({ type: Boolean, attribute: 'no-editor-switches' })
-    noEditorSwitches = false
+  noEditorSwitches = false
 
   constructor() {
     super()
@@ -143,7 +143,7 @@ export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connec
    * Gets the internal state of the form element
    */
   @property({ type: Object })
-    state!: FormState
+  state!: FormState
 
   protected updated(_changedProperties: PropertyValues) {
     super.updated(_changedProperties)

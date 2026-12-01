@@ -7,7 +7,7 @@ import { loadDash } from '@shaperone/core/models/editors/effects/index.js'
 describe('models/editors/effects/loadDash', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

@@ -68,7 +68,8 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
           }
 
           this.setChoices()
-        } finally {
+        }
+        finally {
           this.loading = false
         }
       }
@@ -85,7 +86,8 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
           this.choices = loadedGraph
             .has(env().ns.rdf.type, property.class.id)
             .toArray()
-        } else {
+        }
+        else {
           this.choices = []
         }
       }

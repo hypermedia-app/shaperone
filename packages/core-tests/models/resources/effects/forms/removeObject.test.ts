@@ -13,7 +13,7 @@ describe('models/resources/effects/forms/removeObject', () => {
   let store: Store
   let graph: AnyPointer
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
     graph = store.getState().resources.graph!
   })

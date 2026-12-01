@@ -12,7 +12,7 @@ describe('models/resources/effects/forms/clearValue', () => {
   let store: Store
   let graph: AnyPointer
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
     graph = store.getState().resources.graph!
   })

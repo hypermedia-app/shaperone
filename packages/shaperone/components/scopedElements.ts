@@ -1,5 +1,5 @@
-import { getEditorTagName } from './editor.js'
 import type { ShaperoneForm } from '../ShaperoneForm.js'
+import { getEditorTagName } from './editor.js'
 
 export function register(form: ShaperoneForm) {
   const { components, renderer } = form

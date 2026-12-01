@@ -40,7 +40,7 @@ function getProperties(constraint: GraphPointer): PropertyShape[] {
   }, [])
 }
 
-export function combineProperties(shape: Shape): { properties: PropertyShape[]; logicalConstraints: LogicalConstraints } {
+export function combineProperties(shape: Shape): { properties: PropertyShape[], logicalConstraints: LogicalConstraints } {
   let properties: PropertyShape[] = shape.property
   const logicalConstraints: LogicalConstraints = { xone: [], and: [], or: [] }
 

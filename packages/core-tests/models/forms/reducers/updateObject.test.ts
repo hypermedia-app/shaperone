@@ -25,7 +25,7 @@ describe('core/models/forms/reducers/updateObject', () => {
     focusStack: FormState['focusStack']
   }
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
     formState = store.getState().form
   })

@@ -4,9 +4,9 @@ import type { FocusNodeElement, ObjectElement, PropertyElement, PropertyGroupEle
 type Constructor<T> = new (...args: any[]) => T
 
 export interface LayoutElements {
-  object: Constructor<ObjectElement>
-  property: Constructor<PropertyElement>
-  group: Constructor<PropertyGroupElement>
+  'object': Constructor<ObjectElement>
+  'property': Constructor<PropertyElement>
+  'group': Constructor<PropertyGroupElement>
   'focus-node': Constructor<FocusNodeElement>
   [key: string]: CustomElementConstructor
 }

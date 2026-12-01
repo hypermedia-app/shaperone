@@ -12,7 +12,7 @@ function isPointer(arg: GraphPointer<ResourceIdentifier> | Initializer<PropertyS
   return (arg && '_context' in arg) || false
 }
 
-export function propertyShape(shape?: GraphPointer<ResourceIdentifier> | Initializer<PropertyShape.PropertyShape>, init? : Initializer<PropertyShape.PropertyShape>): PropertyShape.PropertyShape {
+export function propertyShape(shape?: GraphPointer<ResourceIdentifier> | Initializer<PropertyShape.PropertyShape>, init?: Initializer<PropertyShape.PropertyShape>): PropertyShape.PropertyShape {
   let node: GraphPointer<ResourceIdentifier>
   let initializer: Initializer<PropertyShape.PropertyShape> | undefined
 
@@ -21,7 +21,8 @@ export function propertyShape(shape?: GraphPointer<ResourceIdentifier> | Initial
     if (init) {
       initializer = init
     }
-  } else {
+  }
+  else {
     node = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode()
     if (shape) {
       initializer = shape

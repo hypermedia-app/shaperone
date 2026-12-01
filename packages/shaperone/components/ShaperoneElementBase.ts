@@ -1,7 +1,7 @@
 import { LitElement } from 'lit'
 import { ScopedElementsMixin } from '@open-wc/scoped-elements/lit-element.js'
-import type { CustomEventTarget } from './events.js'
 import type { ShaperoneForm } from '../ShaperoneForm.js'
+import type { CustomEventTarget } from './events.js'
 
 const registry: unique symbol = Symbol('custom elements registry')
 

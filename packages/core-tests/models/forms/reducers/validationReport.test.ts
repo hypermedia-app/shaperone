@@ -11,7 +11,7 @@ import { propertyShape } from '@shaperone/testing/util.js'
 describe('@shaperone/core/models/forms/reducers/validation', () => {
   let report: GraphPointer
 
-  beforeEach(() => {
+  beforeEach(function () {
     report = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode()
   })
 

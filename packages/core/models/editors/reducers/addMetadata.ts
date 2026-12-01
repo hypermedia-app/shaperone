@@ -30,7 +30,8 @@ export function addMetadata(state: EditorsState, factory: (env: ShaperoneEnviron
   let dataset = state.metadata?.dataset
   if (state.metadata?.dataset) {
     [...moreMeta].forEach(({ subject, predicate, object }) => state.metadata.dataset.add(env().quad(subject, predicate, object)))
-  } else {
+  }
+  else {
     dataset = env().dataset([...moreMeta])
   }
 

@@ -110,17 +110,17 @@ export function initialisePropertyShapes(shape: NodeShape, { selectedGroup, ...p
   const properties = result.properties
     .sort(byShOrder)
     .reduce<Array<PropertyState>>((map, prop) => {
-    groupMap.set(prop.group?.id?.value, {
-      group: prop.group,
-      order: prop.group ? prop.group.order || 0 : -1,
-      selected: prop.group?.id?.value === selectedGroup,
-    })
+      groupMap.set(prop.group?.id?.value, {
+        group: prop.group,
+        order: prop.group ? prop.group.order || 0 : -1,
+        selected: prop.group?.id?.value === selectedGroup,
+      })
 
-    return [...map, initialisePropertyShape({
-      ...params,
-      shape: prop,
-    }, previous?.properties?.find(p => p.shape.equals(prop)))]
-  }, []).sort((l, r) => byShOrder(l.shape, r.shape))
+      return [...map, initialisePropertyShape({
+        ...params,
+        shape: prop,
+      }, previous?.properties?.find(p => p.shape.equals(prop)))]
+    }, []).sort((l, r) => byShOrder(l.shape, r.shape))
 
   const groups = [...groupMap.values()].sort((l, r) => l.order - r.order)
   if (groups[0]) {
@@ -160,7 +160,8 @@ export function initialiseFocusNode(params: InitializeParams, previous: FocusNod
   const shapes = [...params.shapes]
   if (!shape) {
     [shape] = params.shapes
-  } else if (shape && !shapes.find(s => s.equals(shape))) {
+  }
+  else if (shape && !shapes.find(s => s.equals(shape))) {
     shapes.unshift(shape)
   }
 

@@ -88,7 +88,8 @@ export const setDefaultValue = objectStateProducer<SetDefaultValueParams>((draft
       const editorOverride = objectState.overrides?.out(dash.editor)
       if (graphPointer.isNamedNode(editorOverride)) {
         objectState.selectedEditor = editors.metadata.node(editorOverride).term
-      } else {
+      }
+      else {
         const suitableEditors = editors.matchSingleEditors({ shape: property, object: value })
         objectState.selectedEditor = suitableEditors[0]?.term
       }

@@ -32,7 +32,8 @@ async function loadIcon({ defaultIcon, shape, updateComponentState }: LoadIcon) 
   if (iconName) {
     try {
       ({ definition: icon } = await import(/* @vite-ignore */`@fortawesome/free-solid-svg-icons/${iconName}.js`))
-    } catch (e) {
+    }
+    catch (e) {
       icon = null
     }
   }
@@ -89,7 +90,7 @@ export const matcher: SingleEditor = {
   },
 }
 
-export function * metadata(env: ShaperoneEnvironment) {
+export function* metadata(env: ShaperoneEnvironment) {
   yield env.quad(editor, env.ns.rdf.type, env.ns.dash.SingleEditor)
   yield env.quad(editor, env.ns.rdfs.label, env.literal('Star rating'))
 }

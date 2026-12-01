@@ -7,7 +7,7 @@ import env from '@shaperone/testing/env.js'
 import { setEnv } from '@shaperone/core/env.js'
 
 describe('core/models/components/reducers', () => {
-  before(async () => {
+  before(async function () {
     await setEnv(env)
   })
 

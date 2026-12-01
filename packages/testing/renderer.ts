@@ -4,10 +4,10 @@ import type { RenderContext } from '@shaperone/core/renderer.js'
 import type { FocusNodeState } from '@shaperone/core/models/forms/index.js'
 import tsSinon from 'ts-sinon'
 import type * as TsSinon from 'ts-sinon'
-import rdf from '@shaperone/testing/env.js'
 import { sinon } from './sinon.js'
 import { testEditorsState } from './models/editors.js'
 import { testFocusNodeState, testFormState, emptyGroupState } from './models/form.js'
+import rdf from '@shaperone/testing/env.js'
 
 const { stubInterface } = tsSinon as any as {
   stubInterface: typeof TsSinon.stubInterface

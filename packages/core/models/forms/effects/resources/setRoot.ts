@@ -1,4 +1,4 @@
-import type{ GraphPointer } from 'clownface'
+import type { GraphPointer } from 'clownface'
 import type { Store } from '../../../../state/index.js'
 import type * as setRoot from '../../../resources/reducers/setRoot.js'
 

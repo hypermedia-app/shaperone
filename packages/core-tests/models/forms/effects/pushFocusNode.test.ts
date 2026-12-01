@@ -10,7 +10,7 @@ import { propertyShape } from '@shaperone/testing/util.js'
 describe('models/forms/effects/pushFocusNode', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

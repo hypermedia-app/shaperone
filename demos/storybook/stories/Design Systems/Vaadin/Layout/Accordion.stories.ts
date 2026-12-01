@@ -1,6 +1,6 @@
 import { createStory, defaultMeta } from '../../../common.js'
-import { configure } from './configure.js'
 import groups from '../../../../shapes/groups.ttl?raw'
+import { configure } from './configure.js'
 
 const meta = {
   ...defaultMeta,

@@ -16,23 +16,23 @@ import ConstantsFactory from './lib/env/ConstantsFactory.js'
 import deps from './lib/mixins.js'
 
 export type MinimalEnvironment = Environment<
-ClownfaceFactory |
-DataFactory |
-DatasetCoreFactory |
-NsBuildersFactory |
-TermMapFactory>
+  ClownfaceFactory
+  | DataFactory
+  | DatasetCoreFactory
+  | NsBuildersFactory
+  | TermMapFactory>
 
 export interface Requirements {
   _core: MinimalEnvironment
 }
 
-type ValuesArray<R extends Record<string, any>> = R[keyof R][];
+type ValuesArray<R extends Record<string, any>> = R[keyof R][]
 
 export type RequiredEnvironment = CombinedEnvironment<ValuesArray<Requirements>>
 
 export type ShaperoneEnvironment = DerivedEnvironment<
-Environment<Sh1NamespaceFactory | RdfineFactory | ShFactory | ConstantsFactory | DatasetFactoryExt>,
-RequiredEnvironment>
+  Environment<Sh1NamespaceFactory | RdfineFactory | ShFactory | ConstantsFactory | DatasetFactoryExt>,
+  RequiredEnvironment>
 
 export function create(parent: RequiredEnvironment) {
   const newEnv: ShaperoneEnvironment = new E([Sh1NamespaceFactory, ConstantsFactory, RdfineFactory, ShFactory], { parent }) as ShaperoneEnvironment

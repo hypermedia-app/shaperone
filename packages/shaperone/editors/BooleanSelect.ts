@@ -19,7 +19,8 @@ export default class extends SingleEditorBase implements BooleanSelectEditor {
   private changed(e: any) {
     if (e.target.value) {
       this.setValue(env().literal(e.target.value, xsd.boolean))
-    } else {
+    }
+    else {
       this.clear()
     }
   }

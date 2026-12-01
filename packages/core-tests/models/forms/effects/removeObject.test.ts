@@ -10,7 +10,7 @@ import { nodeShape, propertyShape } from '@shaperone/testing/util.js'
 describe('models/forms/effects/removeObject', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

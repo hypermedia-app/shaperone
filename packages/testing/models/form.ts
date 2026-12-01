@@ -2,7 +2,6 @@ import deepmerge from 'deepmerge'
 import sinon from 'sinon'
 import type { GraphPointer } from 'clownface'
 import type { Initializer, ResourceNode } from '@tpluscode/rdfine/RdfResource'
-import rdf from '@shaperone/testing/env.js'
 import type { DatasetCoreFactory, NamedNode, DefaultGraph } from '@rdfjs/types'
 import type * as Form from '@shaperone/core/models/forms/index.js'
 import type { ResourceState } from '@shaperone/core/models/resources/index.js'
@@ -14,6 +13,7 @@ import type { PropertyShape } from '@rdfine/shacl'
 import { isGraphPointer } from 'is-graph-pointer'
 import type { RecursivePartial } from '../index.js'
 import { blankNode } from '../nodeFactory.js'
+import rdf from '@shaperone/testing/env.js'
 
 export const emptyGroupState = () => ({
   group: undefined,

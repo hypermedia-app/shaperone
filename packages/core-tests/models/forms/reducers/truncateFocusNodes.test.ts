@@ -7,7 +7,7 @@ import type { Store } from '@shaperone/core/state/index.js'
 import type { FocusNode } from '@shaperone/core/index.js'
 import type { FormState } from '@shaperone/core/models/forms/index.js'
 
-describe('core/models/forms/reducers/truncateFocusNodes', () => {
+describe('core/models/forms/reducers/truncateFocusNodes', function () {
   let store: Store
   let focusNode: FocusNode
   let formState: {
@@ -15,13 +15,13 @@ describe('core/models/forms/reducers/truncateFocusNodes', () => {
     focusStack: FormState['focusStack']
   }
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
     focusNode = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode('baz')
     formState = store.getState().form
   })
 
-  it('removes all states', () => {
+  it('removes all states', function () {
     // given
     formState.focusStack = [
       focusNode.blankNode('foo'),
@@ -40,7 +40,7 @@ describe('core/models/forms/reducers/truncateFocusNodes', () => {
     expect(Object.values(afterState.focusNodes)).to.have.length(0)
   })
 
-  it('leaves stack', () => {
+  it('leaves stack', function () {
     // given
     formState.focusStack = [
       focusNode.blankNode('foo'),

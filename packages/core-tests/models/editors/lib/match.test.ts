@@ -13,7 +13,7 @@ describe('models/editors/lib/match', () => {
   let editors: EditorsState
   let shape: PropertyShape
 
-  beforeEach(() => {
+  beforeEach(function () {
     ({ editors } = testStore().getState())
     shape = propertyShape()
   })

@@ -30,7 +30,8 @@ export class Sh1FocusNode extends ShaperoneElementBase {
 
       if (property.canRemove) {
         this.dispatch?.form.removeObject(args)
-      } else {
+      }
+      else {
         this.dispatch?.form.clearValue(args)
       }
     })

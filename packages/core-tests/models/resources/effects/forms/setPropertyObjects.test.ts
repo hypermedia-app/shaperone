@@ -14,7 +14,7 @@ describe('models/resources/effects/forms/setPropertyObjects', () => {
   let store: Store
   let graph: AnyPointer<AnyContext, Dataset>
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore({ factory: $rdf });
     ({ graph } = store.getState().resources as any)
   })

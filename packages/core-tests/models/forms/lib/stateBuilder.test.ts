@@ -19,11 +19,11 @@ const ex = $rdf.namespace('http://example.com/')
 describe('@shaperone/core/models/forms/lib/stateBuilder', () => {
   let store: Store
 
-  before(() => {
+  before(function () {
     setEnv($rdf)
   })
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

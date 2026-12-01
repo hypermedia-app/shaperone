@@ -14,7 +14,7 @@ interface SetDefault {
     property: PropertyState
     object: PropertyObjectState
     focusNode: FocusNode
-    previousDefault: GraphPointer | undefined }): { shouldNotify: boolean; value?: GraphPointer }
+    previousDefault: GraphPointer | undefined }): { shouldNotify: boolean, value?: GraphPointer }
 }
 
 interface SetNestedClass {

@@ -1,7 +1,7 @@
 import { produce } from 'immer'
 import type { FocusNodeState, FormState } from '../index.js'
 
-type StackAction = {appendToStack?: true} | {replaceStack?: true}
+type StackAction = { appendToStack?: true } | { replaceStack?: true }
 
 export type Params = { focusNode: FocusNodeState } & StackAction
 

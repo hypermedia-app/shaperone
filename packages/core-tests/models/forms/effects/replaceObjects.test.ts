@@ -9,7 +9,7 @@ import { propertyShape } from '@shaperone/testing/util.js'
 describe('models/forms/effects/replaceObjects', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

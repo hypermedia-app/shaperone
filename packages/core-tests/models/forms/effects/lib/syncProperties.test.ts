@@ -16,7 +16,7 @@ describe('models/forms/effects/lib/syncProperties', () => {
   let form: State
   let dispatch: Dispatch
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore();
     ({ form, editors } = store.getState())
     dispatch = store.getDispatch()

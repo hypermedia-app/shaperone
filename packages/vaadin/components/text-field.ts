@@ -10,7 +10,7 @@ import { validity } from './validation.js'
 export const textField: Render<SingleEditorComponent> = function ({ env, value, property }, { update }) {
   const props = {
     '.value': value.object?.value || '',
-    required: true,
+    'required': true,
     '?auto-validate': true,
     '@blur': (e: any) => update(e.target.value),
     ...validity(value),

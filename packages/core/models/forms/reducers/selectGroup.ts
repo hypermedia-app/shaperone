@@ -12,7 +12,8 @@ export const selectGroup = (state: FormState, { group, focusNode }: Params) => p
   draft.focusNodes[focusNode.value].groups.forEach((g) => {
     if (!group && !g.group) {
       g.selected = true
-    } else {
+    }
+    else {
       g.selected = g.group?.equals(group) || false
     }
   })

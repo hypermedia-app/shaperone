@@ -1,5 +1,5 @@
 import type { TemplateResult } from 'lit'
-import { html } from 'shaperone'
+import { html } from 'lit'
 import type { ComponentDecorator } from '@shaperone/core/models/components'
 import type { PropertyShape } from '@rdfine/shacl'
 

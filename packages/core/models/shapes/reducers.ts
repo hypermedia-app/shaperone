@@ -3,8 +3,8 @@ import type { AnyPointer } from 'clownface'
 import { produce } from 'immer'
 import { rdf, sh } from '@tpluscode/rdf-ns-builders'
 import type { NodeShape } from '@rdfine/shacl'
-import type { ShapeState } from './index.js'
 import env from '../../env.js'
+import type { ShapeState } from './index.js'
 
 export interface SetShapesGraphParams {
   shapesGraph: DatasetCore | AnyPointer

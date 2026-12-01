@@ -17,7 +17,7 @@ describe('models/resources/effects/forms/addFormField', () => {
     focusNodes: RecursivePartial<FormState['focusNodes']>
   }
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
     formState = store.getState().form
     graph = store.getState().resources.graph!

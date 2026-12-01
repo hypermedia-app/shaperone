@@ -133,7 +133,7 @@ export class Sh1Object extends ShaperoneElementBase {
       '.property': this.property,
       '.focusNode': this.focusNode,
       '.value': this.object,
-      class: 'editor',
+      'class': 'editor',
     }
 
     if (editor.equals(dash.DetailsEditor)) {

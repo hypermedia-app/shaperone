@@ -16,7 +16,7 @@ describe('models/resources/effects/forms/setObject', () => {
   let graph: AnyPointer<AnyContext, Dataset>
 
   describe('focus node in default graph', () => {
-    beforeEach(() => {
+    beforeEach(function () {
       store = testStore({ factory: $rdf });
       ({ graph } = store.getState().resources as any)
     })
@@ -181,7 +181,7 @@ describe('models/resources/effects/forms/setObject', () => {
   describe('focus node in named graph', () => {
     const namedGraph = $rdf.namedNode('named-graph')
 
-    beforeEach(() => {
+    beforeEach(function () {
       store = testStore({ factory: $rdf, graph: namedGraph });
       ({ graph } = store.getState().resources as any)
     })

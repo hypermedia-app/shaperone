@@ -5,7 +5,7 @@ import type { Store } from '../../../state/index.js'
 export function pushFocusNode(store: Store) {
   const dispatch = store.getDispatch()
 
-  return ({ focusNode, property }: { focusNode: FocusNode; property: PropertyShape }): void => {
+  return ({ focusNode, property }: { focusNode: FocusNode, property: PropertyShape }): void => {
     const { resources } = store.getState()
     const graph = resources?.graph
     if (!graph) {

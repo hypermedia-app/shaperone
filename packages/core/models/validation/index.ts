@@ -13,7 +13,7 @@ import { setValidator } from './reducers/setValidator.js'
  * @returns lazily, graph pointer to the `sh:ValidationReport` instance
  */
 export interface Validator {
-  (shapes: DatasetCore, data: DatasetCore): Promise<{ term: Term; dataset: DatasetCore }>
+  (shapes: DatasetCore, data: DatasetCore): Promise<{ term: Term, dataset: DatasetCore }>
 }
 
 export interface ValidatorState {

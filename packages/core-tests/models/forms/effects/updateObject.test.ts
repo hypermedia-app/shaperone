@@ -11,7 +11,7 @@ import { propertyShape } from '@shaperone/testing/util.js'
 describe('models/forms/effects/updateObject', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

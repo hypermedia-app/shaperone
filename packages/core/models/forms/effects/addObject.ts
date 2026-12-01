@@ -31,7 +31,8 @@ export function addObject(store: Store) {
         { term: selectedEditor, score: null, meta: editorsState.metadata.node(selectedEditor) },
         ...matchedEditors,
       ]
-    } else {
+    }
+    else {
       editors = matchedEditors
       selectedEditor = editors[0]?.term
     }

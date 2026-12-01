@@ -7,18 +7,18 @@ import { hideProperty, showProperty } from '@shaperone/core/models/forms/reducer
 import type { Store } from '@shaperone/core/state/index.js'
 import type { FocusNode } from '@shaperone/core/index.js'
 
-describe('@shaperone/core/models/forms/reducers/properties', function() {
+describe('@shaperone/core/models/forms/reducers/properties', function () {
   let store: Store
 
   let focusNode: FocusNode
 
-  beforeEach(function() {
+  beforeEach(function () {
     store = testStore()
     focusNode = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode()
   })
 
-  describe('hideProperty', function() {
-    it('hides property shape itself', function() {
+  describe('hideProperty', function () {
+    it('hides property shape itself', function () {
       // given
       const property = testPropertyState()
       store.getState().form.focusNodes = testFocusNodeState(focusNode, {
@@ -32,7 +32,7 @@ describe('@shaperone/core/models/forms/reducers/properties', function() {
       expect(after.focusNodes[focusNode.value].properties[0].hidden).to.be.true
     })
 
-    it('hides property shapes of given node shape', function() {
+    it('hides property shapes of given node shape', function () {
       // given
       const shape = blankNode()
         .addOut(sh.property)
@@ -50,8 +50,8 @@ describe('@shaperone/core/models/forms/reducers/properties', function() {
     })
   })
 
-  describe('showProperty', function() {
-    it('show property shape itself', function() {
+  describe('showProperty', function () {
+    it('show property shape itself', function () {
       // given
       const property = testPropertyState(blankNode(), {
         hidden: true,
@@ -67,7 +67,7 @@ describe('@shaperone/core/models/forms/reducers/properties', function() {
       expect(after.focusNodes[focusNode.value].properties[0].hidden).to.be.false
     })
 
-    it('show property shapes of given node shape', function() {
+    it('show property shapes of given node shape', function () {
       // given
       const shape = blankNode()
         .addOut(sh.property)

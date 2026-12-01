@@ -9,7 +9,7 @@ import type { Store } from '@shaperone/core/state/index.js'
 describe('models/forms/effects/selectShape', () => {
   let store: Store
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore()
   })
 

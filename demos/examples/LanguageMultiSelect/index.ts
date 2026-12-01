@@ -14,7 +14,8 @@ export const component: (theme: 'lumo' | 'material') => Lazy<MultiEditorComponen
   async lazyRender() {
     if (theme === 'material') {
       await import(/* @vite-ignore */'multiselect-combo-box/theme/material/multiselect-combo-box.js')
-    } else {
+    }
+    else {
       await import(/* @vite-ignore */'multiselect-combo-box/theme/lumo/multiselect-combo-box.js')
     }
 
@@ -64,7 +65,7 @@ export const matcher: MultiEditor = {
   },
 }
 
-export function * metadata(env: ShaperoneEnvironment) {
+export function* metadata(env: ShaperoneEnvironment) {
   yield env.quad(editor, env.ns.rdf.type, env.ns.dash.MultiEditor)
   yield env.quad(editor, env.ns.rdfs.label, env.literal('Language combobox'))
 }
