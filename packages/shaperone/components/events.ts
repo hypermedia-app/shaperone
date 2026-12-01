@@ -3,6 +3,23 @@ import type { GraphPointer } from 'clownface'
 import type { NodeShape, PropertyGroup, Shape } from '@rdfine/shacl'
 import type { FocusNode } from '@shaperone/core'
 
+export type ObjectEdit
+  = | { readonly kind: 'set-value', readonly value: Term | GraphPointer | string }
+    | { readonly kind: 'clear-value' }
+    | { readonly kind: 'remove' }
+    | { readonly kind: 'select-editor', readonly editor: NamedNode }
+    | { readonly kind: 'initialize-details', readonly focusNode: FocusNode, readonly shape: NodeShape }
+
+export class ObjectEditEvent extends CustomEvent<ObjectEdit & { readonly key: string }> {
+  constructor(key: string, edit: ObjectEdit) {
+    super('object-edit-requested', {
+      detail: { ...edit, key },
+      bubbles: true,
+      composed: true,
+    })
+  }
+}
+
 export interface CustomEventTarget {
   addEventListener<K extends keyof HTMLElementEventMap>(
     type: K,
@@ -21,8 +38,10 @@ export interface CustomEventTarget {
 
 declare global {
   interface HTMLElementEventMap {
+    'object-edit-requested': ObjectEditEvent
+
     'value-changed': CustomEvent<{
-      value: GraphPointer | NamedNode | string
+      value: GraphPointer | Term | string
     }>
 
     'group-selected': CustomEvent<{
@@ -63,10 +82,10 @@ declare global {
 
     'property-updated': CustomEvent<{
       focusNode: FocusNode
-      parentShape: Term
+      parentShape: Term | undefined
       property: Term
       object: string
-      newValue: Term
+      newValue: Term | GraphPointer
     }>
   }
 }

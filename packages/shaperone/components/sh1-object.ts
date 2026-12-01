@@ -1,7 +1,7 @@
-import { css, html, nothing, type TemplateResult } from 'lit'
-import { createTerm } from '@shaperone/core/lib/property.js'
+import { css, html, LitElement, nothing, type PropertyValues, type TemplateResult } from 'lit'
+import { ContextConsumer, ContextProvider } from '@lit/context'
+import { ScopedElementsMixin } from '@open-wc/scoped-elements/lit-element.js'
 import { property } from 'lit/decorators.js'
-import type { FocusNodeState, PropertyObjectState, PropertyState } from '@shaperone/core/models/forms/index.js'
 import { dash, sh } from '@tpluscode/rdf-ns-builders'
 import { isResource } from 'is-graph-pointer'
 import type { ShaperoneEnvironment } from '@shaperone/core/env.js'
@@ -9,11 +9,18 @@ import { Environment } from 'lit-rdf/controllers.js'
 import { spread } from '@open-wc/lit-helpers'
 import type { NamedNode } from '@rdfjs/types'
 import * as staticLit from 'lit/static-html.js'
-import ShaperoneElementBase from './ShaperoneElementBase.js'
+import type { NodeShape } from '@rdfine/shacl'
+import type { FocusNodeState } from '@shaperone/core/models/forms/index.js'
 import { getEditorTagName } from './editor.js'
+import { ObjectEditEvent, type ObjectEdit } from './events.js'
+import { objectRenderingContext, propertyContext } from './propertyContext.js'
+import { editorContext } from './editorContext.js'
 
-export class Sh1Object extends ShaperoneElementBase {
+export class Sh1Object extends ScopedElementsMixin(LitElement) {
   private readonly environment = new Environment<ShaperoneEnvironment>(this)
+  private readonly context = new ContextConsumer(this, { context: propertyContext, subscribe: true })
+  private readonly rendering = new ContextConsumer(this, { context: objectRenderingContext, subscribe: true })
+  private readonly editor = new ContextProvider(this, { context: editorContext })
 
   static get styles() {
     return css`
@@ -23,141 +30,98 @@ export class Sh1Object extends ShaperoneElementBase {
     `
   }
 
-  @property({ type: Object })
-  private object!: PropertyObjectState
-
-  @property({ type: Object })
-  private focusNode!: FocusNodeState
-
-  @property({ type: Object })
-  private property!: PropertyState
+  @property({ attribute: false })
+  objectKey?: string
 
   constructor() {
     super()
 
-    this.addEventListener('value-changed', this.onValueChanged.bind(this))
-    this.addEventListener('cleared', this.onCleared.bind(this))
-    this.addEventListener('remove-object', this.onRemoved.bind(this))
-    this.addEventListener('editor-selected', this.onEditorSelected.bind(this))
-    this.addEventListener('init-object-state', e => this.initDetailsEditor(e.detail))
-    this.addEventListener('property-updated', this.onPropertyUpdated.bind(this))
-  }
-
-  private onRemoved() {
-    this.dispatch?.form.removeObject({
-      focusNode: this.focusNode.focusNode,
-      property: this.property.shape,
-      object: this.object,
+    this.addEventListener('value-changed', event => this.emitEdit(event, { kind: 'set-value', value: event.detail.value }))
+    this.addEventListener('cleared', event => this.emitEdit(event, { kind: 'clear-value' }))
+    this.addEventListener('remove-object', event => this.emitEdit(event, { kind: 'remove' }))
+    this.addEventListener('editor-selected', event => this.emitEdit(event, { kind: 'select-editor', editor: event.detail.editor }))
+    this.addEventListener('init-object-state', (event) => {
+      event.stopPropagation()
+      this.initDetailsEditor(event.detail)
     })
   }
 
-  private onEditorSelected({ detail: { editor } }: HTMLElementEventMap['editor-selected']) {
-    this.dispatch?.form.selectEditor({
-      focusNode: this.focusNode.focusNode,
-      property: this.property.shape,
-      object: this.object,
-      editor,
-    })
+  private emitEdit(event: Event, edit: ObjectEdit) {
+    event.stopPropagation()
+    this.requestEdit(edit)
   }
 
-  private onPropertyUpdated({ detail }: HTMLElementEventMap['property-updated']) {
-    if (this.object.key !== detail.object) {
-      this.requestUpdate()
+  private requestEdit(edit: ObjectEdit) {
+    if (this.objectKey !== undefined) {
+      this.dispatchEvent(new ObjectEditEvent(this.objectKey, edit))
     }
   }
 
-  private onCleared() {
-    this.dispatch?.form.clearValue({
-      focusNode: this.focusNode.focusNode,
-      property: this.property.shape,
-      object: this.object,
-    })
+  initDetailsEditor({ focusNode, shape }: HTMLElementEventMap['init-object-state']['detail']) {
+    this.requestEdit({ kind: 'initialize-details', focusNode, shape })
   }
 
-  private onValueChanged(e: HTMLElementEventMap['value-changed']) {
-    const value = typeof e.detail.value === 'string'
-      ? createTerm(this.property, e.detail.value)
-      : e.detail.value
+  protected willUpdate(changedProperties: PropertyValues) {
+    super.willUpdate(changedProperties)
+    const context = this.context.value
+    const value = context?.property.objects.find(object => object.key === this.objectKey)
+    if (!context || !value) {
+      this.editor.setValue(undefined)
+      return
+    }
 
-    this.dispatch?.form.updateObject({
-      focusNode: this.focusNode.focusNode,
-      parentShape: this.focusNode.parentShape,
-      property: this.property.shape,
-      object: this.object,
-      newValue: value,
-    })
+    let nodeShape: NodeShape | undefined
+    let objectNode: Readonly<FocusNodeState> | undefined
+    if (value.selectedEditor?.equals(dash.DetailsEditor)) {
+      const { shape } = context.property
+      const overrideShape = value.overrides?.out(sh.node)
+      nodeShape = isResource(overrideShape)
+        ? this.environment.value.rdfine.sh.NodeShape(overrideShape)
+        : shape.node
 
-    e.stopPropagation()
+      if (value.object) {
+        objectNode = this.rendering.value?.detailNodes[`${shape.id.value}/${value.object.value}`]
+      }
+    }
 
-    this.dispatchEvent(new CustomEvent('property-updated', {
-      detail: <HTMLElementEventMap['property-updated']['detail']>{
-        focusNode: this.focusNode.focusNode,
-        parentShape: this.focusNode.parentShape,
-        property: this.property.shape.id,
-        object: this.object.key,
-        newValue: value,
-      },
-      composed: true,
-      bubbles: true,
-    }))
-  }
-
-  initDetailsEditor(detail: HTMLElementEventMap['init-object-state']['detail']) {
-    this.dispatch.form.createDetailsNodeState({
-      propertyShape: detail.propertyShape,
-      focusNode: detail.focusNode,
-      shape: detail.shape,
-    })
+    const previous = this.editor.value
+    if (previous?.property !== context.property || previous.focusNode !== context.focusNode
+      || previous.value !== value || previous.nodeShape !== nodeShape || previous.objectNode !== objectNode) {
+      this.editor.setValue({ ...context, value, nodeShape, objectNode })
+    }
   }
 
   render() {
-    if (!this.object || !this.property || !this.focusNode) {
+    const context = this.editor.value
+    if (!context) {
       return ''
     }
 
     return html`
       ${this.renderEditor()}
       <sh1-button kind="remove-object"
-                  ?hidden="${!this.property.canRemove}"
+                  ?hidden="${!context.property.canRemove}"
                   click="remove-object">×</sh1-button>
     `
   }
 
   renderEditor() {
-    const { selectedEditor: editor } = this.object
+    const editor = this.editor.value?.value.selectedEditor
     if (!editor) {
       return ''
     }
 
-    const componentBindings = {
-      '.property': this.property,
-      '.focusNode': this.focusNode,
-      '.value': this.object,
-      'class': 'editor',
-    }
-
     if (editor.equals(dash.DetailsEditor)) {
-      const overrideShape = this.object.overrides?.out(sh.node)
-      const detailsShape = isResource(overrideShape)
-        ? this.environment.value.rdfine.sh.NodeShape(overrideShape)
-        : this.property.shape.node
-
-      let focusNodeState: FocusNodeState | undefined
-      if (this.object.object) {
-        focusNodeState = this.form!.state.detailNodes[`${this.property.shape.id.value}/${this.object.object.value}`]
-      }
-
-      return html`<dash-details ${spread(componentBindings)} .nodeShape="${detailsShape}" .objectNode="${focusNodeState}">
-      </dash-details>`
+      return html`<dash-details class="editor"></dash-details>`
     }
 
-    return this.renderComponent(editor, componentBindings)
+    return this.renderComponent(editor, { class: 'editor' })
   }
 
   renderComponent(editor: NamedNode, data: Record<string, unknown>): TemplateResult {
     let extended: TemplateResult | symbol = nothing
 
-    const component = this.form!.components.components[editor.value]
+    const component = this.rendering.value?.editorComponents[editor.value]
     if (component?.extends) {
       extended = this.renderComponent(component.extends, {
         ...data,

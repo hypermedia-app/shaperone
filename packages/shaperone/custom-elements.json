@@ -57,11 +57,6 @@
           "type": "RendererState"
         },
         {
-          "name": "env",
-          "description": "Gets the RDF/JS environment",
-          "type": "ShaperoneEnvironment"
-        },
-        {
           "name": "editors",
           "attribute": "editors",
           "description": "Gets the state of the DASH editors model",

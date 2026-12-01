@@ -10,6 +10,7 @@ import type { AnyPointer, GraphPointer } from 'clownface'
 import type { NodeShape } from '@rdfine/shacl'
 import defaultEnv from '@shaperone/core/env.js'
 import { ScopedElementsMixin } from '@open-wc/scoped-elements/lit-element.js'
+import { ContextProvider } from '@lit/context'
 import { provideEnvironment } from 'lit-rdf/mixins.js'
 import onetime from 'onetime'
 import { ensureEventTarget } from './lib/eventTarget.js'
@@ -18,6 +19,7 @@ import { store } from './store.js'
 import { connect } from './components/connect.js'
 import type { ConfigCallback } from './configure.js'
 import * as scopedElements from './components/scopedElements.js'
+import { objectRenderingContext } from './components/propertyContext.js'
 
 const resourceSymbol: unique symbol = Symbol('resource')
 const shapesSymbol: unique symbol = Symbol('shapes dataset')
@@ -59,6 +61,8 @@ const registry: unique symbol = Symbol('custom elements registry')
  */
 export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connect(store, LitElement)), defaultEnv) {
   declare dispatch: ReturnType<typeof store>['dispatch']
+
+  private readonly objectRendering = new ContextProvider(this, { context: objectRenderingContext })
 
   private [resourceSymbol]?: FocusNode
   private [shapesSymbol]?: AnyPointer | DatasetCore | undefined
@@ -122,7 +126,7 @@ export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connec
     this[registerElements] = onetime(scopedElements.register.bind(null, this))
   }
 
-  protected firstUpdated(_changedProperties: PropertyValues) {
+  protected firstUpdated() {
     if (!this.resource) {
       this.resource = this.rdf.clownface().namedNode('')
     }
@@ -144,6 +148,16 @@ export class ShaperoneForm extends provideEnvironment(ScopedElementsMixin(connec
    */
   @property({ type: Object })
   state!: FormState
+
+  protected willUpdate(changedProperties: PropertyValues) {
+    super.willUpdate(changedProperties)
+    const { detailNodes } = this.state
+    const editorComponents = this.components.components
+    const previous = this.objectRendering.value
+    if (previous?.detailNodes !== detailNodes || previous?.editorComponents !== editorComponents) {
+      this.objectRendering.setValue({ detailNodes, editorComponents })
+    }
+  }
 
   protected updated(_changedProperties: PropertyValues) {
     super.updated(_changedProperties)

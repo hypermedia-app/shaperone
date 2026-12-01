@@ -7,15 +7,10 @@
 
 import '@webcomponents/scoped-custom-element-registry'
 import CoreMetadata from '@shaperone/core/metadata.js'
-import type { RequiredEnvironment } from '@shaperone/core/env.js'
-import { setEnv } from '@shaperone/core/env.js'
-import onetime from 'onetime'
 import store from './store.js'
 import * as native from './NativeComponents.js'
 
 const { components, renderer, editors, validation } = store.dispatch
-
-const setEnvOnce = onetime(setEnv)
 
 export interface ConfigCallback {
   (arg: {
@@ -26,29 +21,7 @@ export interface ConfigCallback {
   }): void | Promise<void>
 }
 
-export async function configure(): Promise<void>
-export async function configure(env: RequiredEnvironment): Promise<void>
-export async function configure(cb: ConfigCallback): Promise<void>
-export async function configure(env: RequiredEnvironment, cb: ConfigCallback): Promise<void>
-export async function configure(first?: RequiredEnvironment | ConfigCallback, second?: ConfigCallback) {
-  let env: RequiredEnvironment | undefined
-  let userConfigure: ConfigCallback | undefined
-
-  if (typeof first === 'function') {
-    userConfigure = first
-  }
-  else {
-    env = first
-    userConfigure = second
-  }
-  if (env) {
-    setEnvOnce(env)
-  }
-  else {
-    const zazukoEnv = await import('@zazuko/env/web.js')
-    setEnvOnce(zazukoEnv.default as unknown as RequiredEnvironment)
-  }
-
+export async function configure(userConfigure?: ConfigCallback): Promise<void> {
   editors.addMetadata(CoreMetadata)
   components.pushComponents(native.editors)
   renderer.pushComponents(native.layoutComponents)

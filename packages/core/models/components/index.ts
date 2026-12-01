@@ -3,7 +3,6 @@
  * @module @shaperone/core/models/components
  */
 
-/* eslint-disable no-use-before-define */
 import { createModel } from '@captaincodeman/rdx'
 import type { NamedNode, Term } from '@rdfjs/types'
 import type { FocusNodeState, PropertyObjectState, PropertyState } from '../forms/index.js'

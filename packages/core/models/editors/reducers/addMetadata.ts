@@ -2,7 +2,7 @@ import type { DatasetCore, Quad } from '@rdfjs/types'
 import type { AnyPointer } from 'clownface'
 import type { Editor, EditorsState } from '../index.js'
 import type { ShaperoneEnvironment } from '../../../env.js'
-import env from '../../../env.js'
+import defaultEnv from '../../../env.js'
 
 type AllEditors = EditorsState['allEditors']
 type MultiEditors = EditorsState['multiEditors']
@@ -25,17 +25,17 @@ function updateMeta<T>(metadata: AnyPointer) {
 }
 
 export function addMetadata(state: EditorsState, factory: (env: ShaperoneEnvironment) => AnyPointer | DatasetCore | Iterable<Quad>): EditorsState {
-  const moreMeta = getQuads(factory(env()))
+  const moreMeta = getQuads(factory(defaultEnv))
 
   let dataset = state.metadata?.dataset
   if (state.metadata?.dataset) {
-    [...moreMeta].forEach(({ subject, predicate, object }) => state.metadata.dataset.add(env().quad(subject, predicate, object)))
+    [...moreMeta].forEach(({ subject, predicate, object }) => state.metadata.dataset.add(defaultEnv.quad(subject, predicate, object)))
   }
   else {
-    dataset = env().dataset([...moreMeta])
+    dataset = defaultEnv.dataset([...moreMeta])
   }
 
-  const metadata = env().clownface({ dataset })
+  const metadata = defaultEnv.clownface({ dataset })
   const allEditors = Object.entries(state.allEditors).reduce(updateMeta<AllEditors>(metadata), {})
   const multiEditors = Object.entries(state.multiEditors).reduce(updateMeta<MultiEditors>(metadata), {})
   const singleEditors = Object.entries(state.singleEditors).reduce(updateMeta<SingleEditors>(metadata), {})

@@ -1,13 +1,15 @@
 import { dash } from '@tpluscode/rdf-ns-builders'
 import { property } from 'lit/decorators.js'
+import { consume } from '@lit/context'
 import type { NodeShape } from '@rdfine/shacl'
 import type { FocusNodeState } from '@shaperone/core/models/forms/index.js'
 import type { BlankNode, NamedNode } from '@rdfjs/types'
 import type { DetailsEditor } from '@shaperone/core/components.js'
 import type { PropertyValues } from 'lit'
-import { SingleEditorComponent } from '../index.js'
+import { editorContext, type EditorContext } from '../components/editorContext.js'
+import { SingleEditorBase } from './SingleEditorBase.js'
 
-export default class extends SingleEditorComponent<NamedNode | BlankNode> implements DetailsEditor {
+export default class extends SingleEditorBase<NamedNode | BlankNode> implements DetailsEditor {
   static editor = dash.DetailsEditor
 
   @property({ type: Object })
@@ -16,11 +18,17 @@ export default class extends SingleEditorComponent<NamedNode | BlankNode> implem
   @property({ type: Object })
   public objectNode?: FocusNodeState
 
+  @consume({ context: editorContext, subscribe: true })
+  private set details(context: EditorContext | undefined) {
+    this.nodeShape = context?.nodeShape
+    this.objectNode = context?.objectNode
+  }
+
   protected updated(_changedProperties: PropertyValues) {
     super.updated(_changedProperties)
 
     const nodeShapeShapeChanged = _changedProperties.has('nodeShape') && this.nodeShape && !this.nodeShape.equals(_changedProperties.get('nodeShape'))
-    const objectChanged = _changedProperties.has('value') && this.value?.object && !this.value.object.term?.equals(_changedProperties.get('value')?.object.term)
+    const objectChanged = _changedProperties.has('value') && this.value?.object && !this.value.object.term?.equals(_changedProperties.get('value')?.object?.term)
 
     if (nodeShapeShapeChanged || objectChanged) {
       this.initObjectState()

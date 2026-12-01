@@ -20,3 +20,9 @@
 | `renderAddButton`     | `(): TemplateResult<1> \| ""`                    |
 | `renderObject`        | `(object: PropertyObjectState<Term>): TemplateResult<1>` |
 | `renderObjects`       | `(): TemplateResult<1>`                          |
+
+## Events
+
+| Event              | Type                                             |
+|--------------------|--------------------------------------------------|
+| `property-updated` | `CustomEvent<{ focusNode: FocusNode; parentShape: Term \| undefined; property: Term; object: string; newValue: Term \| GraphPointer; }>` |

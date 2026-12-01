@@ -30,7 +30,7 @@ blank node without any properties.
 Such setup will render a very basic and unstyled form using native browser input elements and no specific layout.
 Check the main documentation page for instructions on customizing the form's rendering.
 
-**Mixins:** ScopedElementsMixin, connect, dispatchingElementMixin
+**Mixins:** provideEnvironment, ScopedElementsMixin, connect, dispatchingElementMixin
 
 ## Properties
 
@@ -41,7 +41,6 @@ Check the main documentation page for instructions on customizing the form's ren
 | `debug`             | `debug`              |           | `boolean`                                        | false   |                                                  |
 | `dispatch`          |                      |           | `ModelsDispatch<{ editors: Model<EditorsState, { addMetadata: (state: EditorsState, factory: (env: ShaperoneEnvironment) => DatasetCore<Quad, Quad> \| AnyPointer<...> \| Iterable<...>) => EditorsState; addMatchers: (state: EditorsState, editors: Record<...> \| AnyEditor[]) => EditorsState; decorate: (editors: EditorsSta...` |         |                                                  |
 | `editors`           | `editors`            | readonly  | `EditorsState`                                   |         | Gets the state of the DASH editors model         |
-| `env`               |                      | readonly  | `ShaperoneEnvironment`                           |         | Gets the RDF/JS environment                      |
 | `isValid`           |                      | readonly  | `boolean`                                        |         | Gets a value indicating if there are any `sh:Violation` violation results |
 | `noEditorSwitches`  | `no-editor-switches` |           | `boolean`                                        | false   | Disables the ability to change object editors. Only the one with [highest score](http://datashapes.org/forms.html#score) will be rendered |
 | `reducer`           |                      |           | `Reducer<S, Action<any>>`                        |         |                                                  |
