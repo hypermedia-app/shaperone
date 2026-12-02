@@ -1,13 +1,12 @@
 import type { StoryObj as Story } from '@storybook/web-components'
-import type { SlOption, SlSelect } from '@shoelace-style/shoelace'
 import { schema } from '@tpluscode/rdf-ns-builders'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { createStory, defaultMeta } from '../../../common.js'
-import { getField } from '../../../tests.js'
 import enumStrings from '../../../../shapes/editors/dash/EnumSelect/strings.ttl?raw'
 import enumIris from '../../../../shapes/editors/dash/EnumSelect/iris.ttl?raw'
 import { expectRdf } from '../../../../test/rdf.js'
 import { configure } from '../configure.js'
+import { expectOptions, getSelect } from '../tests.js'
 
 const meta = {
   ...defaultMeta,
@@ -15,30 +14,6 @@ const meta = {
 }
 
 export default meta
-
-async function getSelect(canvasElement: HTMLElement) {
-  const { form, editor } = await waitFor(getField(canvasElement))
-  const select = await waitFor(() => {
-    const select = editor.shadowRoot?.querySelector<SlSelect>('sl-select')
-    if (typeof select?.show !== 'function') {
-      throw new Error('The Shoelace enum select is not ready')
-    }
-    return select
-  })
-  await select.updateComplete
-  return { form, select }
-}
-
-function expectOptions(select: SlSelect, expected: [value: string, label: string | RegExp][]) {
-  return waitFor(async () => {
-    const options = select.querySelectorAll<SlOption>('sl-option')
-    await expect(options).toHaveLength(expected.length)
-    for (const [index, [value, label]] of expected.entries()) {
-      await expect(options[index].value).toBe(value)
-      await expect(options[index]).toHaveTextContent(label)
-    }
-  })
-}
 
 export const Literals: Story = createStory({
   name: 'Choice of literals',
