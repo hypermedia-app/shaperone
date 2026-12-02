@@ -17,7 +17,7 @@ export function getField(canvasElement: HTMLElement, { focusNodeRoot, fieldIndex
     const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
 
     const focusNode = (focusNodeRoot ?? form.shadowRoot)?.querySelector<Sh1FocusNode>('sh1-focus-node')
-    const group = focusNode?.shadowRoot?.querySelector<Sh1Group>(`sh1-group:nth-child(${groupIndex + 1})`)
+    const group = focusNode?.shadowRoot?.querySelectorAll<Sh1Group>('sh1-group')[groupIndex]
     const property = group?.shadowRoot?.querySelector<Sh1Property>(`sh1-property:nth-child(${propertyIndex + 1})`)
     const object = property?.shadowRoot?.querySelector<Sh1Object>(`sh1-object:nth-child(${fieldIndex + 1})`)
     const editor = object?.shadowRoot?.querySelector('[class=editor]')
