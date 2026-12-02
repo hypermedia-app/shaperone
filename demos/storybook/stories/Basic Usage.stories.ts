@@ -171,4 +171,43 @@ export const Datatypes: Story = {
     prefixes: 'schema,xsd,rdf',
   },
   render,
+  async play({ canvasElement }) {
+    const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
+
+    const properties = [...await waitFor(async () => {
+      const group = form.shadowRoot?.querySelector('sh1-focus-node')
+        ?.shadowRoot?.querySelector('sh1-group')
+      const fields = group?.shadowRoot?.querySelectorAll('sh1-property') ?? []
+      await expect(fields).toHaveLength(3)
+      return fields
+    })]
+
+    for (const property of properties) {
+      const root = property.shadowRoot
+        ?.querySelector('sh1-object')?.shadowRoot
+        ?.querySelector('[class=editor]')
+
+      await expect(root).not.toBeNull()
+    }
+
+    const first = properties[0].shadowRoot
+      ?.querySelector('sh1-object')?.shadowRoot
+      ?.querySelector('[class=editor]')
+
+    await expect(first?.tagName).toEqual('DASH-TEXT-FIELD-WITH-LANG')
+
+    const second = properties[1].shadowRoot
+      ?.querySelector('sh1-object')?.shadowRoot
+      ?.querySelector('[class=editor]')
+
+    await expect(second?.tagName).toEqual('DASH-TEXT-FIELD')
+    await expect(second?.shadowRoot?.querySelector('input')).toHaveAttribute('type', 'number')
+
+    const third = properties[2].shadowRoot
+      ?.querySelector('sh1-object')?.shadowRoot
+      ?.querySelector('[class=editor]')
+
+    await expect(third?.tagName).toEqual('DASH-TEXT-FIELD')
+    await expect(third?.shadowRoot?.querySelector('input')).toHaveAttribute('type', 'number')
+  },
 }
