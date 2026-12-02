@@ -4,6 +4,7 @@ import rollupNodePolyFill from 'rollup-plugin-polyfill-node'
 import react from '@vitejs/plugin-react'
 
 const requireFromConfig = createRequire(import.meta.url)
+const nodePolyfills = rollupNodePolyFill()
 
 export default {
   define: {
@@ -11,6 +12,11 @@ export default {
   },
   resolve: {
     alias: [
+      {
+        find: /^node:(buffer|events|process)$/,
+        replacement: '$1',
+        customResolver: nodePolyfills.resolveId,
+      },
       { find: 'stream', replacement: 'readable-stream' },
       { find: 'node:stream', replacement: 'readable-stream' },
       { find: 'zlib', replacement: 'browserify-zlib' },
@@ -27,12 +33,8 @@ export default {
       ],
     },
   },
-  build: {
-    rollupOptions: {
-      plugins: [rollupNodePolyFill()],
-    },
-  },
   plugins: [
+    nodePolyfills,
     react({
       jsxRuntime: 'automatic',
     }),
