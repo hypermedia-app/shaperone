@@ -1,23 +1,19 @@
 import type { StoryObj as Story } from '@storybook/web-components'
 import { expect, fireEvent, userEvent, waitFor } from 'storybook/test'
 import { schema } from '@tpluscode/rdf-ns-builders'
-import type { ShaperoneForm } from 'shaperone'
 import firstLast from '../shapes/simple/first-last.ttl?raw'
 import unrestricted from '../shapes/simple/unrestricted.ttl?raw'
 import johnDoe from '../data/simple/john-doe.ttl?raw'
 import datatypes from '../shapes/simple/datatypes.ttl?raw'
 import { render } from './render.js'
 import { defaultMeta } from './common.js'
+import { getField } from './tests.js'
 
 /**
  * The examples below demonstrate the basic usage of the `shaperone-form` component, without any customisation.
  */
 const meta = {
   ...defaultMeta,
-  parameters: {
-    // The RDF preview can finish serializing after Vitest unmounts the story.
-    formOnly: import.meta.env.MODE === 'test',
-  },
 }
 
 export default meta
@@ -34,25 +30,13 @@ export const EmptyDataGraph: Story = {
   },
   render,
   async play({ canvasElement }) {
-    const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
-    const findInput = (label: string) => waitFor(() => {
-      const group = form.shadowRoot?.querySelector('sh1-focus-node')
-        ?.shadowRoot?.querySelector('sh1-group')
-      const fields = group?.shadowRoot?.querySelectorAll('sh1-property') ?? []
-      const field = Array.from(fields).find(field => field.shadowRoot?.querySelector('label')?.textContent?.trim() === label)
-      const input = field?.shadowRoot?.querySelector('sh1-object')
-        ?.shadowRoot?.querySelector('dash-text-field')?.shadowRoot?.querySelector('input')
-      if (!input) {
-        throw new Error(`The ${label} editor did not render`)
-      }
-      return input
-    })
+    const { form, editor: firstName } = await waitFor(getField(canvasElement))
+    const { editor: lastName } = await waitFor(getField(canvasElement, { propertyIndex: 1 }))
 
-    const firstName = await findInput('First Name')
     await expect(form.resource?.dataset.size).toBe(0)
-    await userEvent.type(firstName, 'Jane')
+    await userEvent.type(firstName.shadowRoot!.querySelector('input')!, 'Jane')
     await userEvent.tab()
-    await userEvent.type(await findInput('Last Name'), 'Doe')
+    await userEvent.type(lastName.shadowRoot!.querySelector('input')!, 'Doe')
     await userEvent.tab()
 
     await waitFor(async () => {
@@ -78,19 +62,10 @@ export const DataGraph: Story = {
   },
   render,
   async play({ canvasElement }) {
-    const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
-    const firstName = await waitFor(() => {
-      const group = form.shadowRoot?.querySelector('sh1-focus-node')
-        ?.shadowRoot?.querySelector('sh1-group')
-      const fields = group?.shadowRoot?.querySelectorAll('sh1-property') ?? []
-      const inputs = Array.from(fields, field => field.shadowRoot?.querySelector('sh1-object')
-        ?.shadowRoot?.querySelector('dash-text-field')?.shadowRoot?.querySelector('input'))
-      const input = inputs.find(input => input?.value === 'John')
-      if (!input) {
-        throw new Error('The first-name editor did not render with its RDF value')
-      }
-      return input
-    })
+    const { form, editor } = await waitFor(getField(canvasElement))
+    const firstName = editor.shadowRoot!.querySelector('input')!
+
+    await expect(firstName).toHaveValue('John')
 
     await userEvent.type(firstName, 'Jane', {
       initialSelectionStart: 0,
@@ -116,42 +91,31 @@ export const UnrestrictedProperties: Story = {
   },
   render,
   async play({ canvasElement }) {
-    const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
+    const { form, group } = await waitFor(getField(canvasElement))
     const predicates = [
       schema.givenName,
       schema.familyName,
       schema.jobTitle,
     ]
-    const properties = await waitFor(async () => {
-      const group = form.shadowRoot?.querySelector('sh1-focus-node')
-        ?.shadowRoot?.querySelector('sh1-group')
-      const fields = group?.shadowRoot?.querySelectorAll('sh1-property') ?? []
-      await expect(fields).toHaveLength(predicates.length)
-      return fields
-    })
+    const properties = [...group.shadowRoot!.querySelectorAll('sh1-property')]
+    await expect(properties).toHaveLength(predicates.length)
 
     const value = 'Test value'
-    for (const [index, property] of [...properties].entries()) {
+    for (const [propertyIndex, property] of properties.entries()) {
       const root = property.shadowRoot!
-      const predicate = predicates[index]
+      const predicate = predicates[propertyIndex]
       const originalValues = form.resource!.out(predicate).values
       const fieldCount = root.querySelectorAll('sh1-object').length
       const addButton = root.querySelector('sh1-button[kind="add-object"]')!
       await userEvent.click(addButton)
 
-      const { field, input } = await waitFor(() => {
-        const field = root.querySelectorAll('sh1-object')[fieldCount]
-        const input = field?.shadowRoot?.querySelector('dash-text-field')?.shadowRoot?.querySelector('input')
-        if (!input) {
-          throw new Error(`The new ${predicate.value} input did not render`)
-        }
-        return { field, input }
-      })
+      const { object, editor } = await waitFor(getField(canvasElement, { propertyIndex, fieldIndex: fieldCount }))
+      const input = editor.shadowRoot!.querySelector('input')!
       await fireEvent.input(input, { target: { value } })
       await fireEvent.blur(input)
       await waitFor(() => expect(form.resource!.out(predicate).values).toContain(value))
 
-      const removeButton = field.shadowRoot!.querySelector('sh1-button[kind="remove-object"]')!.shadowRoot!.querySelector('button')!
+      const removeButton = object.shadowRoot!.querySelector('sh1-button[kind="remove-object"]')!.shadowRoot!.querySelector('button')!
       await userEvent.click(removeButton)
       await waitFor(async () => {
         await expect(root.querySelectorAll('sh1-object')).toHaveLength(fieldCount)
@@ -172,42 +136,14 @@ export const Datatypes: Story = {
   },
   render,
   async play({ canvasElement }) {
-    const form = canvasElement.querySelector<ShaperoneForm>('shaperone-form')!
+    const { group, editor: name } = await waitFor(getField(canvasElement))
+    await expect(group.shadowRoot!.querySelectorAll('sh1-property')).toHaveLength(3)
+    await expect(name.tagName).toBe('DASH-TEXT-FIELD-WITH-LANG')
 
-    const properties = [...await waitFor(async () => {
-      const group = form.shadowRoot?.querySelector('sh1-focus-node')
-        ?.shadowRoot?.querySelector('sh1-group')
-      const fields = group?.shadowRoot?.querySelectorAll('sh1-property') ?? []
-      await expect(fields).toHaveLength(3)
-      return fields
-    })]
-
-    for (const property of properties) {
-      const root = property.shadowRoot
-        ?.querySelector('sh1-object')?.shadowRoot
-        ?.querySelector('[class=editor]')
-
-      await expect(root).not.toBeNull()
+    for (const propertyIndex of [1, 2]) {
+      const { editor } = await waitFor(getField(canvasElement, { propertyIndex }))
+      await expect(editor.tagName).toBe('DASH-TEXT-FIELD')
+      await expect(editor.shadowRoot?.querySelector('input')).toHaveAttribute('type', 'number')
     }
-
-    const first = properties[0].shadowRoot
-      ?.querySelector('sh1-object')?.shadowRoot
-      ?.querySelector('[class=editor]')
-
-    await expect(first?.tagName).toEqual('DASH-TEXT-FIELD-WITH-LANG')
-
-    const second = properties[1].shadowRoot
-      ?.querySelector('sh1-object')?.shadowRoot
-      ?.querySelector('[class=editor]')
-
-    await expect(second?.tagName).toEqual('DASH-TEXT-FIELD')
-    await expect(second?.shadowRoot?.querySelector('input')).toHaveAttribute('type', 'number')
-
-    const third = properties[2].shadowRoot
-      ?.querySelector('sh1-object')?.shadowRoot
-      ?.querySelector('[class=editor]')
-
-    await expect(third?.tagName).toEqual('DASH-TEXT-FIELD')
-    await expect(third?.shadowRoot?.querySelector('input')).toHaveAttribute('type', 'number')
   },
 }

@@ -1,8 +1,10 @@
 import type { StoryObj as Story } from '@storybook/web-components'
+import { expect, waitFor } from 'storybook/test'
 import { createStory, defaultMeta } from '../../common.js'
 import starRatingShapes from '../../../shapes/editors/matchers/star-rating.ttl?raw'
 import textField from '../../../shapes/editors/dash/TextField/rdfs.ttl?raw'
 import starRatingData from '../../../data/rating.ttl?raw'
+import { getField } from '../../tests.js'
 import { preferMultiline } from './ExtendingMatchers.js'
 import { starRatingMatcher } from './AddingMatchers.js'
 
@@ -26,3 +28,9 @@ export const ExtendingMatchers: Story = createStory({
 })(({ editors }) => {
   editors.decorate(preferMultiline)
 })
+
+ExtendingMatchers.play = async function play({ canvasElement }) {
+  const { editor } = await waitFor(getField(canvasElement, { propertyIndex: 1 }))
+
+  await expect(editor.tagName).toBe('DASH-TEXT-AREA')
+}

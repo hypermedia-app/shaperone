@@ -1,7 +1,7 @@
 {
   "name": "shaperone-stories",
   "version": "0.0.0",
-  "private": "true",
+  "private": true,
   "type": "module",
   "scripts": {
     "start": "storybook dev -p 6006 --no-open",
@@ -45,9 +45,12 @@
     "vitest": "^4.1.10"
   },
   "devDependencies": {
+    "@types/chai": "^5.2.2",
     "@types/react": "^18",
     "@types/react-syntax-highlighter": "^15.5.13",
     "@types/sparql-http-client": "^3",
+    "chai": "^6.3.0",
+    "mocha-chai-rdf": "^0.1.10",
     "playwright": "^1.58.2",
     "vite": "^6.4.6"
   }
