@@ -120,7 +120,7 @@ export function FieldWithLangMixin<T extends ComponentConstructor<SingleEditorCo
 
     private dispatchSelected() {
       if (this.literal && this.language) {
-        this.setValue(env().literal(this.literal, this.language))
+        this.setValue(env.literal(this.literal, this.language))
       }
     }
 

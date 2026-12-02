@@ -26,7 +26,7 @@ export function syncProperties({ form, editors, focusNode, dispatch, property }:
     ?.objects.map(obj => obj.object?.term).filter(Boolean) as Term[] || []
 
   const propertiesToSync = focusNodeState?.properties
-    .filter(prop => prop.shape.pointer.has(sh.equals, path.id).has(dash.hidden, env().constant.TRUE).terms.length > 0)
+    .filter(prop => prop.shape.pointer.has(sh.equals, path.id).has(dash.hidden, env.constant.TRUE).terms.length > 0)
     .map(({ shape }) => shape) || []
 
   for (const syncedProperty of propertiesToSync) {

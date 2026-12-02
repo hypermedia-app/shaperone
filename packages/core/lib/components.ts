@@ -5,7 +5,7 @@ import type { PropertyShape } from '@rdfine/shacl'
 import env from '../env.js'
 
 export function sort(shape: PropertyShape) {
-  const orderByList = [...shape.pointer.out(env().ns.sh1.orderBy).list() || []]
+  const orderByList = [...shape.pointer.out(env.ns.sh1.orderBy).list() || []]
   const orderByPredicates = orderByList.length ? orderByList.map(i => i.term) : [rdfs.label]
 
   return (left: GraphPointer, right: GraphPointer) => orderByPredicates.reduce((result, predicate) => {

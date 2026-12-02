@@ -21,14 +21,14 @@ construct {
 
 const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
   applicableTo(component: ComponentConstructor) {
-    return component.editor.equals(env().ns.dash.InstancesSelectEditor)
+    return component.editor.equals(env.ns.dash.InstancesSelectEditor)
   },
 
   decorate(base) {
     const Editor: Pick<typeof base, 'editor' | 'extends'> & (new () => InstancesSelectEditor) = base
     return class InstanceFetchingComponent extends Editor {
       private loading = false
-      private loaded = env().clownface()
+      private loaded = env.clownface()
 
       updated(_changedProperties: PropertyValues) {
         super.updated(_changedProperties)
@@ -51,7 +51,7 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
             .filter(resource => resource.value.startsWith('http://www.wikidata.org/entity/'))
             // skip resources for which we already have data
             .filter(resource => !this.loaded.node(resource.term)
-              .out(env().ns.rdfs.label).terms.length)
+              .out(env.ns.rdfs.label).terms.length)
 
           if (toFetch.length === 0) {
             return
@@ -78,13 +78,13 @@ const WikidataFetchMixin: ComponentDecorator<InstancesSelectEditor> = {
         const property = this.property.shape
 
         // used combined triples from the Shapes Graph and the fetched data
-        const loadedGraph = env().clownface({
-          dataset: env().dataset([...this.loaded.dataset, ...property.pointer.dataset]),
+        const loadedGraph = env.clownface({
+          dataset: env.dataset([...this.loaded.dataset, ...property.pointer.dataset]),
         })
 
         if (property.class) {
           this.choices = loadedGraph
-            .has(env().ns.rdf.type, property.class.id)
+            .has(env.ns.rdf.type, property.class.id)
             .toArray()
         }
         else {

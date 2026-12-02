@@ -62,7 +62,7 @@ export const textFieldWithLang: SingleEditor = {
     }
 
     if (
-      !singleLine?.equals(env().constant.FALSE)
+      !singleLine?.equals(env.constant.FALSE)
       && shape.permitsDatatype(rdf.langString)
     ) {
       return 5
@@ -86,10 +86,10 @@ export const textArea: SingleEditor = {
     const singleLine = shape.pointer.out(dash.singleLine).term
 
     if (isString(value.term)) {
-      if (singleLine?.equals(env().constant.TRUE)) {
+      if (singleLine?.equals(env.constant.TRUE)) {
         return 0
       }
-      if (singleLine?.equals(env().constant.FALSE) || value.value.includes('\n')) {
+      if (singleLine?.equals(env.constant.FALSE) || value.value.includes('\n')) {
         return 20
       }
 
@@ -118,11 +118,11 @@ export const textAreaWithLang: SingleEditor = {
     const singleLine = shape.pointer.out(dash.singleLine).term
     const valueDatatype = (value.term.termType === 'Literal' && value.term?.datatype) || null
 
-    if (singleLine?.equals(env().constant.TRUE)) {
+    if (singleLine?.equals(env.constant.TRUE)) {
       return 0
     }
 
-    if (singleLine?.equals(env().constant.FALSE) && valueDatatype?.equals(rdf.langString)) {
+    if (singleLine?.equals(env.constant.FALSE) && valueDatatype?.equals(rdf.langString)) {
       return 15
     }
 

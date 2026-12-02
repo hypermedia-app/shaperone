@@ -45,7 +45,7 @@ export default class extends GlobalDependencyLoader(SingleEditorComponent) imple
 
   onChange(e: any) {
     if (e.target.value) {
-      this.setValue(env().literal(e.target.value, env().ns.xsd.boolean))
+      this.setValue(env.literal(e.target.value, env.ns.xsd.boolean))
     }
     else {
       this.clear()

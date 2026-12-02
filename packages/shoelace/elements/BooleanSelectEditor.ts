@@ -11,7 +11,7 @@ export default class extends ShoelaceLoader(SingleEditorComponent) implements Bo
 
   renderWhenReady() {
     return html`<sl-checkbox .indeterminate="${!this.value.object}"
-                   .checked="${this.value.object?.term.equals(env().constant.TRUE) || false}"
+                   .checked="${this.value.object?.term.equals(env.constant.TRUE) || false}"
                    @sl-change="${this.onChecked}"
                    .disabled="${this.property.shape.readOnly || false}"></sl-checkbox>
     <sh1-focus-node></sh1-focus-node>`
@@ -25,6 +25,6 @@ export default class extends ShoelaceLoader(SingleEditorComponent) implements Bo
 
   onChecked(e: Event) {
     const target = e.target as SlCheckbox
-    this.setValue(target.checked ? env().constant.TRUE : env().constant.FALSE)
+    this.setValue(target.checked ? env.constant.TRUE : env.constant.FALSE)
   }
 }

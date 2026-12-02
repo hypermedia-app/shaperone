@@ -22,7 +22,7 @@ export const addFormField = objectStateProducer<Params>((state, {
   selectedEditor,
   overrides,
 }, currentProperty) => {
-  const nodeKind = overrides?.out(env().ns.sh.nodeKind).term as any
+  const nodeKind = overrides?.out(env.ns.sh.nodeKind).term as any
 
   currentProperty.objects.push({
     key: nextid(),

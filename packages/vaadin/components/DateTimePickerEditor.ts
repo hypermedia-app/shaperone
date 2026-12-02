@@ -13,7 +13,7 @@ export default class extends GlobalDependencyLoader(SingleEditorComponent) {
     return html`<vaadin-date-time-picker ${spread(validity(this.value))}
                                          .label="${localizedLabel(this.property.shape.pointer, { property: sh.name })}"
                                          .value="${this.value.object?.value || ''}" .readonly="${!!this.property.shape.readOnly}"
-                                         @value-changed="${(e: CustomEvent) => this.setValue(env().literal(e.detail.value, xsd.dateTime))}"></vaadin-date-time-picker>`
+                                         @value-changed="${(e: CustomEvent) => this.setValue(env.literal(e.detail.value, xsd.dateTime))}"></vaadin-date-time-picker>`
   }
 
   * dependencies() {

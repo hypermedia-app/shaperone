@@ -13,6 +13,6 @@ export default class extends SingleEditorBase implements URIEditor {
                        type="url"
                        ${validity(this.value)}
                        ?disabled="${this.readonly}"
-                       @blur="${(e: any) => this.setValue(env().namedNode(e.target.value))}">`
+                       @blur="${(e: any) => this.setValue(env.namedNode(e.target.value))}">`
   }
 }
