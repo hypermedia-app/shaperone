@@ -1,15 +1,11 @@
 import type { Meta } from '@storybook/web-components'
-import type { SlInput, SlSelect, SlTextarea } from '@shoelace-style/shoelace'
-import type { ShaperoneForm } from 'shaperone'
 import { schema } from '@tpluscode/rdf-ns-builders'
-import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { createStory, defaultMeta } from '../../../common.js'
-import { getField } from '../../../tests.js'
 import { configure } from '../configure.js'
-import { expectOptions } from '../tests.js'
+import { commitText, expectLanguageValue, expectOptions, getLanguageField } from '../tests.js'
 import textAreaWithLang from '../../../../shapes/editors/dash/TextAreaWithLang/basic.ttl?raw'
 import limitedLangsShape from '../../../../shapes/editors/dash/TextAreaWithLang/limited-langs.ttl?raw'
-import { expectRdf } from '../../../../test/rdf.js'
 
 const meta: Meta = {
   ...defaultMeta,
@@ -18,44 +14,7 @@ const meta: Meta = {
 
 export default meta
 
-interface LanguageControls {
-  'sl-input': SlInput
-  'sl-select': SlSelect
-}
-
 const languageOptions: [string, string][] = [['en', 'en'], ['es', 'es'], ['fr', 'fr']]
-
-async function getControls<K extends keyof LanguageControls>(canvasElement: HTMLElement, languageTag: K) {
-  const { form, property, editor } = await waitFor(getField(canvasElement))
-  const { textarea, language } = await waitFor(() => {
-    const textarea = editor.querySelector('dash-text-area')?.shadowRoot?.querySelector<SlTextarea>('sl-textarea')
-    const language = editor.shadowRoot?.querySelector<LanguageControls[K]>(languageTag)
-    if (typeof textarea?.value !== 'string' || typeof language?.value !== 'string') {
-      throw new Error('The Shoelace text area and language control are not ready')
-    }
-    return { textarea, language }
-  })
-  await language.updateComplete
-  return {
-    form,
-    textarea,
-    language,
-    fieldLabel: property.shadowRoot?.querySelector('#label'),
-    languageLabel: language.shadowRoot?.querySelector('[part="form-control-label"]'),
-  }
-}
-
-async function commitText(input: SlInput | SlTextarea, value: string) {
-  input.value = value
-  await fireEvent(input, new CustomEvent('sl-change'))
-}
-
-function expectValue(form: ShaperoneForm, value: string, language: string) {
-  return waitFor(() => {
-    const resource = form.resource!
-    expectRdf(resource.out(schema.value).term).to.equal(resource.literal(value, language).term)
-  })
-}
 
 /**
  * Without a `sh:languageIn` constraint, the language tag can be entered directly.
@@ -67,7 +26,7 @@ export const empty = createStory({
 })(configure)
 
 empty.play = async ({ canvasElement, step }) => {
-  const { form, textarea, language, fieldLabel, languageLabel } = await getControls(canvasElement, 'sl-input')
+  const { form, field: textarea, language, fieldLabel, languageLabel } = await getLanguageField(canvasElement, 'dash-text-area', 'sl-input')
 
   await step('Expect the labeled text area and free-form language input to start empty', async () => {
     await expect(fieldLabel).toHaveTextContent(/^text area with lang$/)
@@ -88,7 +47,7 @@ empty.play = async ({ canvasElement, step }) => {
     await commitText(language, 'de')
   })
   await step('Expect schema:value to contain the two lines as a German literal (@de)', async () => {
-    await expectValue(form, value, 'de')
+    await expectLanguageValue(form, value, 'de')
   })
 }
 
@@ -103,7 +62,7 @@ export const prefilled = createStory({
 })(configure)
 
 prefilled.play = async ({ canvasElement, step }) => {
-  const { form, textarea, language, fieldLabel, languageLabel } = await getControls(canvasElement, 'sl-input')
+  const { form, field: textarea, language, fieldLabel, languageLabel } = await getLanguageField(canvasElement, 'dash-text-area', 'sl-input')
 
   await step('Expect the labeled text area to show "Hello world" with language en', async () => {
     await expect(fieldLabel).toHaveTextContent(/^text area with lang$/)
@@ -115,7 +74,7 @@ prefilled.play = async ({ canvasElement, step }) => {
   })
 
   await step('Expect the initial schema:value to equal "Hello world"@en', async () => {
-    await expectValue(form, 'Hello world', 'en')
+    await expectLanguageValue(form, 'Hello world', 'en')
   })
 
   const value = 'Hello again\nGoodbye for now'
@@ -123,7 +82,7 @@ prefilled.play = async ({ canvasElement, step }) => {
     await commitText(textarea, value)
   })
   await step('Expect the multiline literal to replace schema:value and retain @en', async () => {
-    await expectValue(form, value, 'en')
+    await expectLanguageValue(form, value, 'en')
   })
 }
 
@@ -136,7 +95,7 @@ export const limitedLangs = createStory({
 })(configure)
 
 limitedLangs.play = async ({ canvasElement, step }) => {
-  const { form, textarea, language, fieldLabel, languageLabel } = await getControls(canvasElement, 'sl-select')
+  const { form, field: textarea, language, fieldLabel, languageLabel } = await getLanguageField(canvasElement, 'dash-text-area', 'sl-select')
 
   await step('Expect the labeled language dropdown to offer only en, es, and fr', async () => {
     await expect(fieldLabel).toHaveTextContent(/^text field with lang$/)
@@ -160,7 +119,7 @@ limitedLangs.play = async ({ canvasElement, step }) => {
     await commitText(textarea, value)
   })
   await step('Expect schema:value to contain the two lines as a Spanish literal (@es)', async () => {
-    await expectValue(form, value, 'es')
+    await expectLanguageValue(form, value, 'es')
   })
 }
 
@@ -175,7 +134,7 @@ export const limitedLangsPrefilled = createStory({
 })(configure)
 
 limitedLangsPrefilled.play = async ({ canvasElement, step }) => {
-  const { form, textarea, language, fieldLabel, languageLabel } = await getControls(canvasElement, 'sl-select')
+  const { form, field: textarea, language, fieldLabel, languageLabel } = await getLanguageField(canvasElement, 'dash-text-area', 'sl-select')
 
   await step('Expect the labeled language dropdown to show en for "Hello world"', async () => {
     await expect(fieldLabel).toHaveTextContent(/^text field with lang$/)
@@ -188,7 +147,7 @@ limitedLangsPrefilled.play = async ({ canvasElement, step }) => {
   })
 
   await step('Expect the initial schema:value to equal "Hello world"@en', async () => {
-    await expectValue(form, 'Hello world', 'en')
+    await expectLanguageValue(form, 'Hello world', 'en')
   })
 
   await step('Select fr and expect the text area to retain "Hello world"', async () => {
@@ -198,6 +157,6 @@ limitedLangsPrefilled.play = async ({ canvasElement, step }) => {
     await expect(textarea.value).toBe('Hello world')
   })
   await step('Expect "Hello world"@fr to replace the English schema:value', async () => {
-    await expectValue(form, 'Hello world', 'fr')
+    await expectLanguageValue(form, 'Hello world', 'fr')
   })
 }
