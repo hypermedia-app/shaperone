@@ -7,7 +7,6 @@ import limitedLangsShape from '../../../../shapes/editors/dash/TextAreaWithLang/
 
 const meta: Meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

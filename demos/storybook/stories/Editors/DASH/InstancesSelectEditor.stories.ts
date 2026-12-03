@@ -10,7 +10,6 @@ import { configure as configureFetch } from './InstancesSelectEditor/fetch.js'
 
 const meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

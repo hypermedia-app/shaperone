@@ -10,7 +10,6 @@ import { expectRdf } from '../../../../test/rdf.js'
 
 const meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

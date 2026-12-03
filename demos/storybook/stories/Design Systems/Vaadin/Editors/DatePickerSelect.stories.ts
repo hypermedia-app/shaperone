@@ -8,7 +8,6 @@ import datePicker from '../../../../shapes/editors/dash/DatePicker/minimal.ttl?r
 
 const meta: Meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

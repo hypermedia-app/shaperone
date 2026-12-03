@@ -8,7 +8,6 @@ import { configure } from './configure.js'
 
 const meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

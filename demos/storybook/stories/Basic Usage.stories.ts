@@ -23,7 +23,6 @@ export default meta
  */
 export const EmptyDataGraph: Story = {
   name: 'Empty data graph',
-  tags: ['test'],
   args: {
     shapes: firstLast,
     shape: 'http://example.org/PersonShape',
@@ -54,7 +53,6 @@ export const EmptyDataGraph: Story = {
  */
 export const DataGraph: Story = {
   name: 'Existing data graph',
-  tags: ['test'],
   args: {
     shapes: firstLast,
     data: johnDoe,
@@ -83,7 +81,6 @@ export const DataGraph: Story = {
  */
 export const UnrestrictedProperties: Story = {
   name: 'Unrestricted property counts',
-  tags: ['test'],
   args: {
     shapes: unrestricted,
     data: johnDoe,

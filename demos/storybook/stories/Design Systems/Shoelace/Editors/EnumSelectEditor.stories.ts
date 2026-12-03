@@ -10,7 +10,6 @@ import { expectOptions, getSelect } from '../tests.js'
 
 const meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

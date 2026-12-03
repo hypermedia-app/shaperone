@@ -6,7 +6,6 @@ import textField from '../../../../shapes/editors/dash/TextField/basic.ttl?raw'
 
 const meta: Meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

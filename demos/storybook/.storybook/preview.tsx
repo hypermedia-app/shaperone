@@ -22,7 +22,7 @@ setBasePath(new URL('./shoelace/dist', window.location.href).pathname)
 Object.assign(window, { Buffer, process, EventEmitter })
 
 const preview = {
-  tags: ['autodocs', '!test'],
+  tags: ['autodocs'],
   parameters: {
     options: {
       storySort: {

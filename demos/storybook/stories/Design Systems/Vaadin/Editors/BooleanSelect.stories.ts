@@ -9,7 +9,6 @@ import defaultFalseShape from '../../../../shapes/editors/dash/BooleanSelect/def
 
 const meta: Meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta

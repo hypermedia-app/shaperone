@@ -6,7 +6,6 @@ import textArea from '../../../../shapes/editors/dash/TextArea/basic.ttl?raw'
 
 const meta: Meta = {
   ...defaultMeta,
-  tags: ['test'],
 }
 
 export default meta
