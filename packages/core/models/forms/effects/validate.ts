@@ -12,7 +12,7 @@ export function validate(store: Store) {
       return
     }
 
-    const report = env().clownface(await validation.validator(shapesGraph, data))
+    const report = env.clownface(await validation.validator(shapesGraph, data))
 
     dispatch.form.validationReport({
       report,

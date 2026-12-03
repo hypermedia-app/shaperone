@@ -1,17 +1,20 @@
 /**
  * @packageDocumentation
- * @module @hydrofoil/shaperone-core/lib/property
+ * @module @shaperone/core/lib/property
  */
 
-import type { Term } from '@rdfjs/types'
+import type { DataFactory, Term } from '@rdfjs/types'
 import { sh } from '@tpluscode/rdf-ns-builders'
 import type { PropertyState } from '../models/forms/index.js'
-import type { ShaperoneEnvironment } from '../env.js'
 
-export function createTerm(env: ShaperoneEnvironment, property: Pick<PropertyState, 'shape' | 'datatype'>, value: string): Term {
+export function createTerm(
+  property: Pick<PropertyState, 'shape' | 'datatype'>,
+  value: string,
+  rdf: Pick<DataFactory, 'namedNode' | 'literal'>,
+): Term {
   if (property.shape.nodeKind?.equals(sh.IRI)) {
-    return env.namedNode(value)
+    return rdf.namedNode(value)
   }
 
-  return env.literal(value, property.datatype)
+  return rdf.literal(value, property.datatype)
 }

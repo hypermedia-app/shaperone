@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es2019",
+    "target": "es2022",
     "module": "NodeNext",
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "NodeNext",
@@ -30,6 +30,8 @@
   "include": [
     "packages",
     "demos",
+    "demos/storybook/.storybook/*.ts",
+    "demos/storybook/.storybook/*.tsx",
     "karma.conf.js",
     "test-setup.js",
     "test-karma-setup.js",

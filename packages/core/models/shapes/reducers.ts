@@ -3,8 +3,8 @@ import type { AnyPointer } from 'clownface'
 import { produce } from 'immer'
 import { rdf, sh } from '@tpluscode/rdf-ns-builders'
 import type { NodeShape } from '@rdfine/shacl'
-import type { ShapeState } from './index.js'
 import env from '../../env.js'
+import type { ShapeState } from './index.js'
 
 export interface SetShapesGraphParams {
   shapesGraph: DatasetCore | AnyPointer
@@ -13,12 +13,12 @@ export interface SetShapesGraphParams {
 function findShapes(shapesPointer: AnyPointer) {
   return shapesPointer
     .has(rdf.type, [sh.Shape, sh.NodeShape])
-    .map(pointer => env().rdfine.sh.NodeShape(pointer))
+    .map(pointer => env.rdfine.sh.NodeShape(pointer))
 }
 
 function getPreferredShape(pointer: AnyPointer, shapes: NodeShape[]) {
   if (pointer.term) {
-    return env().rdfine.sh.NodeShape(pointer as any)
+    return env.rdfine.sh.NodeShape(pointer as any)
   }
 
   if (shapes.length === 1) {
@@ -31,7 +31,7 @@ function getPreferredShape(pointer: AnyPointer, shapes: NodeShape[]) {
 export const setGraph = (state: ShapeState, { shapesGraph }: SetShapesGraphParams) => produce(state, (draft) => {
   if ('match' in shapesGraph) {
     // new dataset
-    const pointer = env().clownface({ dataset: shapesGraph })
+    const pointer = env.clownface({ dataset: shapesGraph })
     const shapes = findShapes(pointer)
     draft.shapesGraph = pointer
     draft.shapes = shapes

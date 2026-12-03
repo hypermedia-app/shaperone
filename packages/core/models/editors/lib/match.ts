@@ -41,10 +41,10 @@ function valuePlaceholder(this: ShaperoneEnvironment, shape: PropertyShape): Gra
   }
 }
 
-export function matchSingleEditors(this: EditorsState, { shape, ...rest }: { shape: PropertyShape; object?: GraphPointer }): SingleEditorMatch[] {
-  const singleEditors = Object.values(this.singleEditors).reduce<Map<NamedNode, SingleEditor>>(toDefined, env().termMap())
+export function matchSingleEditors(this: EditorsState, { shape, ...rest }: { shape: PropertyShape, object?: GraphPointer }): SingleEditorMatch[] {
+  const singleEditors = Object.values(this.singleEditors).reduce<Map<NamedNode, SingleEditor>>(toDefined, env.termMap())
 
-  const object = rest.object || valuePlaceholder.bind(env())(shape)
+  const object = rest.object || valuePlaceholder.bind(env)(shape)
   const preferredEditor = shape.editor?.id
   if (preferredEditor && preferredEditor.termType === 'NamedNode') {
     singleEditors.set(preferredEditor, {
@@ -53,13 +53,13 @@ export function matchSingleEditors(this: EditorsState, { shape, ...rest }: { sha
     })
   }
 
-  return [...singleEditors.values()].map(editor => ({ ...editor, score: editor.match(shape, object, env()) }))
+  return [...singleEditors.values()].map(editor => ({ ...editor, score: editor.match(shape, object) }))
     .filter(match => match.score === null || match.score > 0)
     .sort(byScore)
 }
 
 export function matchMultiEditors(this: EditorsState, { shape }: { shape: PropertyShape }): MultiEditorMatch[] {
-  const multiEditors = Object.values(this.multiEditors).reduce<Map<NamedNode, MultiEditor>>(toDefined, env().termMap())
+  const multiEditors = Object.values(this.multiEditors).reduce<Map<NamedNode, MultiEditor>>(toDefined, env.termMap())
 
   return [...multiEditors.values()]
     .map(editor => ({ term: editor.term, score: editor.match(shape) }))

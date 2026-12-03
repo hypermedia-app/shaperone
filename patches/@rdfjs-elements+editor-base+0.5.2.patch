@@ -1,0 +1,55 @@
+diff --git a/node_modules/@rdfjs-elements/editor-base/index.js b/node_modules/@rdfjs-elements/editor-base/index.js
+--- a/node_modules/@rdfjs-elements/editor-base/index.js
++++ b/node_modules/@rdfjs-elements/editor-base/index.js
+@@ -120,16 +120,20 @@
+     })
+ 
+     super.connectedCallback()
+-    this.ready = Promise.resolve().then(async () => {
++    const ready = Promise.resolve().then(async () => {
+       await styleLoaded
++      if (this.ready !== ready) return
+       await this.requestUpdate()
+       await whenDefined(
+         () =>
+-          this.codeMirror &&
+-          this.codeMirror.editor &&
+-          this.codeMirror.__initialized
++          this.ready !== ready ||
++          (this.codeMirror &&
++            this.codeMirror.editor &&
++            this.codeMirror.__initialized)
+       )
++      if (this.ready !== ready) return
+       await this._initializeCodeMirror()
++      if (this.ready !== ready) return
+       ;[...this.renderRoot.querySelectorAll('[class^=CodeMirror]')].forEach(
+         el => {
+           el.classList.forEach(clas => {
+@@ -145,6 +149,13 @@
+         this.codeMirror.editor.setValue(this[Value])
+       }
+     })
++    this.ready = ready
++  }
++
++  disconnectedCallback() {
++    this.ready = null
++    this.removeAttribute('ready')
++    super.disconnectedCallback()
+   }
+ 
+   get _prefixes() {
+@@ -198,8 +209,10 @@
+   async firstUpdated(_changedProperties) {
+     super.firstUpdated(_changedProperties)
+ 
+-    if (this[Value]) {
+-      await this.ready
++    const ready = this.ready
++    if (this[Value] && ready) {
++      await ready
++      if (this.ready !== ready) return
+       this.codeMirror.editor.setValue(this[Value])
+       this[ParseHandler]()
+       this[Value] = undefined

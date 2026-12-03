@@ -1,0 +1,9 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wd: <http://www.wikidata.org/entity/>
+
+wd:Q13371 rdfs:label "Harvard University"@en .
+wd:Q49108 rdfs:label "Massachusetts Institute of Technology"@en .
+wd:Q1860208 rdfs:label "National University of Ireland"@en .
+wd:Q184478 rdfs:label "University of California"@en .
+wd:Q35794 rdfs:label "University of Cambridge"@en .
+wd:Q34433 rdfs:label "University of Oxford"@en .

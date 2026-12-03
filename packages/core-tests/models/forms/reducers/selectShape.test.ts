@@ -2,12 +2,12 @@ import { describe } from 'mocha'
 import { expect } from 'chai'
 import $rdf from '@shaperone/testing/env.js'
 import { testFocusNodeState, testFormState as testState } from '@shaperone/testing/models/form.js'
-import { selectShape } from '@hydrofoil/shaperone-core/models/forms/reducers/selectShape.js'
+import { selectShape } from '@shaperone/core/models/forms/reducers/selectShape.js'
 
 const ex = $rdf.namespace('http://example.com/')
 
 describe('core/models/forms/reducers/selectShape', () => {
-  it('return original state if focus node is not found', () => {
+  it('return original state if focus node is not found', function () {
     // given
     const before = testState()
     const focusNode = $rdf.clownface().node(ex.Foo)
@@ -23,7 +23,7 @@ describe('core/models/forms/reducers/selectShape', () => {
     expect(after).to.eq(before)
   })
 
-  it('replaces current shape with new', () => {
+  it('replaces current shape with new', function () {
     // given
     const focusNode = $rdf.clownface().node(ex.Foo)
     const before = testState({
@@ -47,7 +47,7 @@ describe('core/models/forms/reducers/selectShape', () => {
     expect(formState.shape).to.eq(shape)
   })
 
-  it('returns same focus node state if shape is equal pointer', () => {
+  it('returns same focus node state if shape is equal pointer', function () {
     // given
     const focusNode = $rdf.clownface().node(ex.Foo)
     const shape = $rdf.rdfine.sh.NodeShape($rdf.clownface().node(ex.Shape))

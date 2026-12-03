@@ -11,7 +11,7 @@ jobs:
           submodules: recursive
       - uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version-file: .nvmrc
       - run: npm ci
       - run: yarn lint
 
@@ -29,8 +29,24 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: npm ci
       - run: yarn tsc --noEmit --project tsconfig.build.json
-      - run: yarn build
+      - run: npx wsrun -m --exclude shaperone-stories build
       - run: npx wsrun -m prepack
+
+  storybook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+      - run: npx --workspace shaperone-stories playwright install --with-deps --only-shell chromium
+      - run: npm run --workspace shaperone-stories build
+      - run: npm run --workspace shaperone-stories test:interaction
 
   core-tests:
     runs-on: ubuntu-latest
@@ -47,9 +63,18 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          flags: core
 
   wtr-tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          - shaperone
+          - shoelace
+          - hydra
+          - vaadin
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,8 +83,9 @@ jobs:
         with:
           node-version: 18
       - run: npm ci
-      - run: yarn test:web --puppeteer
+      - run: npx wtr --group ${{ matrix.group }}
       - name: Codecov
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          flags: ${{ matrix.group }}

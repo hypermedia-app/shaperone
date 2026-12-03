@@ -10,7 +10,7 @@ export interface ValidationReportParams {
 }
 
 export const validationReport = (state: FormState, { report }: ValidationReportParams) => produce(state, (draft) => {
-  const reportObj = '_context' in report ? env().rdfine.sh.ValidationReport(report) : report
+  const reportObj = '_context' in report ? env.rdfine.sh.ValidationReport(report) : report
 
   draft.validationReport = reportObj.pointer
   draft.hasErrors = false

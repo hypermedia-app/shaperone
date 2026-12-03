@@ -5,8 +5,8 @@ import { sh } from '@tpluscode/rdf-ns-builders'
 import { schema } from '@tpluscode/rdf-ns-builders/loose'
 import { expect } from 'chai'
 import { testStore } from '@shaperone/testing/models/form.js'
-import setObjectValue from '@hydrofoil/shaperone-core/models/resources/effects/forms/setObjectValue.js'
-import type { Store } from '@hydrofoil/shaperone-core/state'
+import setObjectValue from '@shaperone/core/models/resources/effects/forms/setObjectValue.js'
+import type { Store } from '@shaperone/core/state/index.js'
 import { propertyShape } from '@shaperone/testing/util.js'
 import type { Dataset } from '@zazuko/env/lib/Dataset.js'
 import toCanonical from 'rdf-dataset-ext/toCanonical.js'
@@ -16,7 +16,7 @@ describe('models/resources/effects/forms/setObject', () => {
   let graph: AnyPointer<AnyContext, Dataset>
 
   describe('focus node in default graph', () => {
-    beforeEach(() => {
+    beforeEach(function () {
       store = testStore({ factory: $rdf });
       ({ graph } = store.getState().resources as any)
     })
@@ -181,7 +181,7 @@ describe('models/resources/effects/forms/setObject', () => {
   describe('focus node in named graph', () => {
     const namedGraph = $rdf.namedNode('named-graph')
 
-    beforeEach(() => {
+    beforeEach(function () {
       store = testStore({ factory: $rdf, graph: namedGraph });
       ({ graph } = store.getState().resources as any)
     })

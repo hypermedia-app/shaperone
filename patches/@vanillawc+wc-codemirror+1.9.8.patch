@@ -1,0 +1,32 @@
+diff --git a/node_modules/@vanillawc/wc-codemirror/index.js b/node_modules/@vanillawc/wc-codemirror/index.js
+--- a/node_modules/@vanillawc/wc-codemirror/index.js
++++ b/node_modules/@vanillawc/wc-codemirror/index.js
+@@ -9737,7 +9737,7 @@
+       const viewportMarginAttr = this.getAttribute("viewport-margin").toLowerCase();
+       viewportMargin = viewportMarginAttr === "infinity" ? Infinity : parseInt(viewportMarginAttr);
+     }
+-    this.editor = codemirror_default.fromTextArea(this.__element, {
++    const editor = this.editor = codemirror_default.fromTextArea(this.__element, {
+       lineNumbers: true,
+       readOnly,
+       mode,
+@@ -9748,6 +9748,7 @@
+       this.setSrc(this.getAttribute("src"));
+     } else {
+       await new Promise((resolve) => setTimeout(resolve, 50));
++      if (this.editor !== editor) return;
+       this.value = content;
+     }
+     this.__initialized = true;
+@@ -9758,9 +9759,10 @@
+     this.__initialized = false;
+   }
+   async setSrc() {
++    const editor = this.editor;
+     const src = this.getAttribute("src");
+     const contents = await this.fetchSrc(src);
+-    this.value = contents;
++    if (editor && this.editor === editor) this.value = contents;
+   }
+   async setValue(value) {
+     this.editor.swapDoc(codemirror_default.Doc(value, this.getAttribute("mode")));

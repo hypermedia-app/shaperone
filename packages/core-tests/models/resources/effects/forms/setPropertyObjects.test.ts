@@ -4,8 +4,8 @@ import $rdf from '@shaperone/testing/env.js'
 import { schema } from '@tpluscode/rdf-ns-builders/loose'
 import { expect } from 'chai'
 import { testStore } from '@shaperone/testing/models/form.js'
-import setPropertyObjects from '@hydrofoil/shaperone-core/models/resources/effects/forms/setPropertyObjects.js'
-import type { Store } from '@hydrofoil/shaperone-core/state'
+import setPropertyObjects from '@shaperone/core/models/resources/effects/forms/setPropertyObjects.js'
+import type { Store } from '@shaperone/core/state/index.js'
 import { propertyShape } from '@shaperone/testing/util.js'
 import type { Dataset } from '@zazuko/env/lib/Dataset.js'
 import toCanonical from 'rdf-dataset-ext/toCanonical.js'
@@ -14,7 +14,7 @@ describe('models/resources/effects/forms/setPropertyObjects', () => {
   let store: Store
   let graph: AnyPointer<AnyContext, Dataset>
 
-  beforeEach(() => {
+  beforeEach(function () {
     store = testStore({ factory: $rdf });
     ({ graph } = store.getState().resources as any)
   })

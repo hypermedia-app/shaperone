@@ -33,14 +33,14 @@ function getProperties(constraint: GraphPointer): PropertyShape[] {
     }
 
     if (isPropertyShape(shape)) {
-      return [...shapes, env().rdfine.sh.PropertyShape(shape)]
+      return [...shapes, env.rdfine.sh.PropertyShape(shape)]
     }
 
-    return [...shapes, ...shape.out(sh.property).filter(isResource).map((ptr: any) => env().rdfine.sh.PropertyShape(ptr))]
+    return [...shapes, ...shape.out(sh.property).filter(isResource).map((ptr: any) => env.rdfine.sh.PropertyShape(ptr))]
   }, [])
 }
 
-export function combineProperties(shape: Shape): { properties: PropertyShape[]; logicalConstraints: LogicalConstraints } {
+export function combineProperties(shape: Shape): { properties: PropertyShape[], logicalConstraints: LogicalConstraints } {
   let properties: PropertyShape[] = shape.property
   const logicalConstraints: LogicalConstraints = { xone: [], and: [], or: [] }
 
@@ -51,7 +51,7 @@ export function combineProperties(shape: Shape): { properties: PropertyShape[]; 
       logicalConstraints.and.push({
         term: constraint,
         component: sh.AndConstraintComponent,
-        shapes: [...list].filter(isResource).map((ptr: any) => env().rdfine.sh.Shape(ptr)),
+        shapes: [...list].filter(isResource).map((ptr: any) => env.rdfine.sh.Shape(ptr)),
       })
     }
   }
@@ -63,7 +63,7 @@ export function combineProperties(shape: Shape): { properties: PropertyShape[]; 
       logicalConstraints.or.push({
         term: constraint,
         component: sh.OrConstraintComponent,
-        shapes: [...list].filter(isResource).map((ptr: any) => env().rdfine.sh.Shape(ptr)),
+        shapes: [...list].filter(isResource).map((ptr: any) => env.rdfine.sh.Shape(ptr)),
       })
     }
   }
@@ -75,7 +75,7 @@ export function combineProperties(shape: Shape): { properties: PropertyShape[]; 
       logicalConstraints.xone.push({
         term: constraint,
         component: sh.XoneConstraintComponent,
-        shapes: [...list].filter(isResource).map((ptr: any) => env().rdfine.sh.Shape(ptr)),
+        shapes: [...list].filter(isResource).map((ptr: any) => env.rdfine.sh.Shape(ptr)),
       })
     }
   }

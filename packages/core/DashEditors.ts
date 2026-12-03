@@ -3,7 +3,7 @@
  *
  * While most editors try to be true to the DASH specification, some may slightly differ
  * @packageDocumentation
- * @module @hydrofoil/shaperone-core/DashEditors
+ * @module @shaperone/core/DashEditors
  */
 
 import type { PropertyShape } from '@rdfine/shacl'
@@ -13,6 +13,7 @@ import type { BlankNode, Literal, NamedNode } from '@rdfjs/types'
 import type { GraphPointer } from 'clownface'
 import type { SingleEditor } from './models/editors/index.js'
 import { isString } from './lib/datatypes.js'
+import env from './env.js'
 
 /**
  * Matcher for `dash:TextFieldEditor`
@@ -46,23 +47,23 @@ export const textField: SingleEditor = {
  */
 export const textFieldWithLang: SingleEditor = {
   term: dash.TextFieldWithLangEditor,
-  match(shape: PropertyShape, value: GraphPointer, env) {
+  match(shape: PropertyShape, value: GraphPointer) {
     const valueDatatype = (value.term.termType === 'Literal' && value.term?.datatype) || null
     const singleLine = shape.pointer.out(dash.singleLine).term
 
     if (
-      valueDatatype?.equals(rdf.langString) ||
-      (
-        shape.permitsDatatype(rdf.langString) &&
-        shape.permitsDatatype(xsd.string)
+      valueDatatype?.equals(rdf.langString)
+      || (
+        shape.permitsDatatype(rdf.langString)
+        && shape.permitsDatatype(xsd.string)
       )
     ) {
       return 11
     }
 
     if (
-      !singleLine?.equals(env.constant.FALSE) &&
-      shape.permitsDatatype(rdf.langString)
+      !singleLine?.equals(env.constant.FALSE)
+      && shape.permitsDatatype(rdf.langString)
     ) {
       return 5
     }
@@ -81,7 +82,7 @@ export const textFieldWithLang: SingleEditor = {
  */
 export const textArea: SingleEditor = {
   term: dash.TextAreaEditor,
-  match(shape: PropertyShape, value, env) {
+  match(shape: PropertyShape, value) {
     const singleLine = shape.pointer.out(dash.singleLine).term
 
     if (isString(value.term)) {
@@ -113,7 +114,7 @@ export const textArea: SingleEditor = {
  */
 export const textAreaWithLang: SingleEditor = {
   term: dash.TextAreaWithLangEditor,
-  match(shape: PropertyShape, value: GraphPointer, env) {
+  match(shape: PropertyShape, value: GraphPointer) {
     const singleLine = shape.pointer.out(dash.singleLine).term
     const valueDatatype = (value.term.termType === 'Literal' && value.term?.datatype) || null
 
@@ -126,9 +127,9 @@ export const textAreaWithLang: SingleEditor = {
     }
 
     if (
-      valueDatatype?.equals(rdf.langString) ||
-      shape.permitsDatatype(rdf.langString) ||
-      shape.permitsDatatype(xsd.string)
+      valueDatatype?.equals(rdf.langString)
+      || shape.permitsDatatype(rdf.langString)
+      || shape.permitsDatatype(xsd.string)
     ) {
       return 5
     }
@@ -251,9 +252,9 @@ export const booleanSelectEditor: SingleEditor = {
     }
 
     const acceptsLiterals = nodeKind && (
-      nodeKind.equals(NodeKindEnum.BlankNodeOrLiteral) ||
-      nodeKind.equals(NodeKindEnum.IRIOrLiteral) ||
-      nodeKind.equals(NodeKindEnum.Literal)
+      nodeKind.equals(NodeKindEnum.BlankNodeOrLiteral)
+      || nodeKind.equals(NodeKindEnum.IRIOrLiteral)
+      || nodeKind.equals(NodeKindEnum.Literal)
     )
 
     if (acceptsLiterals && !datatype) {

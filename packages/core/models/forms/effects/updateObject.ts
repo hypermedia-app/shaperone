@@ -36,7 +36,8 @@ export function updateObject(store: Store) {
       const prefix = arg.focusNode.blankNode().value
       const newValue = rewrite(prefix, pointer)
       dispatch.form.setObjectValue({ newValue, ...rest })
-    } else {
+    }
+    else {
       dispatch.form.setObjectValue(arg)
     }
   }

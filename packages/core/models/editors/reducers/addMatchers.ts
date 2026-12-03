@@ -28,7 +28,8 @@ export function addMatchers(state: EditorsState, editors: Record<string, AnyEdit
 
       if (meta.has(rdf.type, dash.MultiEditor).terms.length) {
         draft.multiEditors[key] = decorate(state.decorators, entry)
-      } else {
+      }
+      else {
         draft.singleEditors[key] = decorate(state.decorators, entry)
       }
     }

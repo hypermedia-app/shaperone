@@ -1,12 +1,12 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-common-types'
 import type { IconName } from '@fortawesome/fontawesome-svg-core'
-import type { SingleEditor, Lazy, SingleEditorComponent } from '@hydrofoil/shaperone-wc'
-import { html } from '@hydrofoil/shaperone-wc'
-import type { UpdateComponentState } from '@hydrofoil/shaperone-core/models/components'
+import type { SingleEditor, Lazy, SingleEditorComponent } from 'shaperone'
+import { html } from 'shaperone'
+import type { UpdateComponentState } from '@shaperone/core/models/components'
 import { schema, xsd } from '@tpluscode/rdf-ns-builders'
 import { dash } from '@tpluscode/rdf-ns-builders/loose'
 import type { PropertyShape } from '@rdfine/shacl'
-import type { ShaperoneEnvironment } from '@hydrofoil/shaperone-core/env.js'
+import type { ShaperoneEnvironment } from '@shaperone/core/env.js'
 import rdf from '@zazuko/env/web.js'
 
 export interface StarRating {
@@ -32,7 +32,8 @@ async function loadIcon({ defaultIcon, shape, updateComponentState }: LoadIcon) 
   if (iconName) {
     try {
       ({ definition: icon } = await import(/* @vite-ignore */`@fortawesome/free-solid-svg-icons/${iconName}.js`))
-    } catch (e) {
+    }
+    catch (e) {
       icon = null
     }
   }
@@ -89,7 +90,7 @@ export const matcher: SingleEditor = {
   },
 }
 
-export function * metadata(env: ShaperoneEnvironment) {
+export function* metadata(env: ShaperoneEnvironment) {
   yield env.quad(editor, env.ns.rdf.type, env.ns.dash.SingleEditor)
   yield env.quad(editor, env.ns.rdfs.label, env.literal('Star rating'))
 }

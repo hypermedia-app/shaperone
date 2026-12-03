@@ -2,7 +2,7 @@ import type { DatasetCore, Quad } from '@rdfjs/types'
 import type { AnyPointer } from 'clownface'
 import type { Editor, EditorsState } from '../index.js'
 import type { ShaperoneEnvironment } from '../../../env.js'
-import env from '../../../env.js'
+import defaultEnv from '../../../env.js'
 
 type AllEditors = EditorsState['allEditors']
 type MultiEditors = EditorsState['multiEditors']
@@ -24,19 +24,18 @@ function updateMeta<T>(metadata: AnyPointer) {
   }
 }
 
-export function addMetadata(state: EditorsState, factory: (env: ShaperoneEnvironment) => DatasetCore | Iterable<Quad>): EditorsState {
-  const moreMeta = factory(env())
+export function addMetadata(state: EditorsState, factory: (env: ShaperoneEnvironment) => AnyPointer | DatasetCore | Iterable<Quad>): EditorsState {
+  const moreMeta = getQuads(factory(defaultEnv))
 
   let dataset = state.metadata?.dataset
   if (state.metadata?.dataset) {
-    [...moreMeta].forEach(({ subject, predicate, object }) => state.metadata.dataset.add(env().quad(subject, predicate, object)))
-  } else if ('add' in moreMeta) {
-    dataset = moreMeta
-  } else {
-    dataset = env().dataset([...moreMeta])
+    [...moreMeta].forEach(({ subject, predicate, object }) => state.metadata.dataset.add(defaultEnv.quad(subject, predicate, object)))
+  }
+  else {
+    dataset = defaultEnv.dataset([...moreMeta])
   }
 
-  const metadata = env().clownface({ dataset })
+  const metadata = defaultEnv.clownface({ dataset })
   const allEditors = Object.entries(state.allEditors).reduce(updateMeta<AllEditors>(metadata), {})
   const multiEditors = Object.entries(state.multiEditors).reduce(updateMeta<MultiEditors>(metadata), {})
   const singleEditors = Object.entries(state.singleEditors).reduce(updateMeta<SingleEditors>(metadata), {})
@@ -48,4 +47,16 @@ export function addMetadata(state: EditorsState, factory: (env: ShaperoneEnviron
     singleEditors,
     metadata,
   }
+}
+
+function getQuads(data: AnyPointer | DatasetCore | Iterable<Quad>): Iterable<Quad> {
+  if ('dataset' in data) {
+    return data.dataset
+  }
+
+  if ('size' in data) {
+    return data
+  }
+
+  return data
 }

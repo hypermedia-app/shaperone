@@ -23,7 +23,6 @@ export function defaultValue({ property, focusNode, editor, overrides, editorMet
   }
 
   if (!nodeKind && property.class) {
-    // eslint-disable-next-line no-param-reassign
     nodeKind = sh.BlankNode
   }
 
@@ -44,18 +43,20 @@ export function defaultValue({ property, focusNode, editor, overrides, editorMet
 }
 
 function allowsImplicitDefault(editor: GraphPointer) {
-  return editor.out(env().ns.sh1.implicitDefaultValue).term?.equals(env().constant.TRUE)
+  return editor.out(env.ns.sh1.implicitDefaultValue).term?.equals(env.constant.TRUE)
 }
 
 function createResourceNode(property: PropertyShape, nodeKind: Term, focusNode: FocusNode) {
-  const uriStart = property.pointer.out(env().ns.sh1.iriPrefix).value
+  const uriStart = property.pointer.out(env.ns.sh1.iriPrefix).value
   let resourceNode: GraphPointer<ResourceIdentifier> = focusNode.blankNode()
 
   if (nodeKind.equals(sh.IRI)) {
     resourceNode = createNewUri(property, focusNode, uriStart)
-  } else if (uriStart && nodeKind.equals(sh.BlankNodeOrIRI)) {
+  }
+  else if (uriStart && nodeKind.equals(sh.BlankNodeOrIRI)) {
     resourceNode = createNewUri(property, focusNode, uriStart)
-  } else if (nodeKind.equals(sh.IRIOrLiteral)) {
+  }
+  else if (nodeKind.equals(sh.IRIOrLiteral)) {
     if (!uriStart) {
       return null
     }

@@ -1,11 +1,11 @@
-import type { MultiEditorComponent } from '@hydrofoil/shaperone-wc'
-import { html } from '@hydrofoil/shaperone-wc'
+import type { MultiEditorComponent } from 'shaperone'
+import { html } from 'shaperone'
 import $rdf from '@zazuko/env/web.js'
-import type { MultiEditor, Lazy } from '@hydrofoil/shaperone-core'
+import type { MultiEditor, Lazy } from '@shaperone/core'
 import { vcard, rdfs } from '@tpluscode/rdf-ns-builders'
 import { getLocalizedLabel } from '@rdfjs-elements/lit-helpers'
-import { sort } from '@hydrofoil/shaperone-core/lib/components.js'
-import type { ShaperoneEnvironment } from '@hydrofoil/shaperone-core/env.js'
+import { sort } from '@shaperone/core/lib/components.js'
+import type { ShaperoneEnvironment } from '@shaperone/core/env.js'
 
 const editor = $rdf.namedNode('http://example.com/LanguageMultiSelect')
 
@@ -14,7 +14,8 @@ export const component: (theme: 'lumo' | 'material') => Lazy<MultiEditorComponen
   async lazyRender() {
     if (theme === 'material') {
       await import(/* @vite-ignore */'multiselect-combo-box/theme/material/multiselect-combo-box.js')
-    } else {
+    }
+    else {
       await import(/* @vite-ignore */'multiselect-combo-box/theme/lumo/multiselect-combo-box.js')
     }
 
@@ -64,7 +65,7 @@ export const matcher: MultiEditor = {
   },
 }
 
-export function * metadata(env: ShaperoneEnvironment) {
+export function* metadata(env: ShaperoneEnvironment) {
   yield env.quad(editor, env.ns.rdf.type, env.ns.dash.MultiEditor)
   yield env.quad(editor, env.ns.rdfs.label, env.literal('Language combobox'))
 }

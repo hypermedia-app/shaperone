@@ -4,8 +4,7 @@ import $rdf from '@shaperone/testing/env.js'
 import { dash } from '@tpluscode/rdf-ns-builders/loose'
 import { testFocusNodeState, testObjectState, testPropertyState, testFormState as testState } from '@shaperone/testing/models/form.js'
 import { testEditorsState } from '@shaperone/testing/models/editors.js'
-import { recalculateEditors, toggleSwitching, updateComponentState } from '@hydrofoil/shaperone-core/models/forms/reducers/editors.js'
-import type { PropertyObjectState, PropertyState } from '@hydrofoil/shaperone-core/models/forms'
+import { recalculateEditors, toggleSwitching } from '@shaperone/core/models/forms/reducers/editors.js'
 
 describe('core/models/forms/reducers/editors', () => {
   describe('toggleSwitching', () => {
@@ -31,7 +30,7 @@ describe('core/models/forms/reducers/editors', () => {
 
       // then
       const propertyState = after.focusNodes[focusNode.value].properties[0]
-      expect(propertyState.objects).to.containAll((o: PropertyObjectState) => o.editorSwitchDisabled === true)
+      expect(propertyState.objects.every(object => object.editorSwitchDisabled === true)).to.be.true
     })
 
     it('can enable all editor switches', () => {
@@ -56,81 +55,7 @@ describe('core/models/forms/reducers/editors', () => {
 
       // then
       const propertyState = after.focusNodes[focusNode.value].properties[0]
-      expect(propertyState.objects).to.containAll((o: PropertyObjectState) => o.editorSwitchDisabled === false)
-    })
-  })
-
-  describe('updateComponentState', () => {
-    it('merges current and new state for multi editor', () => {
-      // given
-      const focusNode = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode()
-      const shape = $rdf.rdfine.sh.PropertyShape(focusNode.blankNode())
-      const property = testPropertyState(shape.pointer, {
-        componentState: {
-          foo: 'bar',
-        },
-      })
-      const state = testState({
-        focusNodes: {
-          ...testFocusNodeState(focusNode, {
-            properties: [property],
-          }),
-        },
-      })
-
-      // when
-      const after = updateComponentState(state, {
-        focusNode,
-        property: property.shape,
-        newState: {
-          bar: { bar: 'baz' },
-        },
-      })
-
-      // then
-      const propertyState = after.focusNodes[focusNode.value].properties[0]
-      expect(propertyState.componentState).to.deep.equal({
-        foo: 'bar',
-        bar: { bar: 'baz' },
-      })
-    })
-
-    it('merges current and new state for single editor', () => {
-      // given
-      const focusNode = $rdf.clownface({ dataset: $rdf.dataset() }).blankNode()
-      const shape = $rdf.rdfine.sh.PropertyShape(focusNode.blankNode())
-      const object = testObjectState(focusNode.literal('foo'), {
-        componentState: {
-          foo: 'bar',
-        },
-      })
-      const property = testPropertyState(shape.pointer, {
-        objects: [object],
-      })
-      const state = testState({
-        focusNodes: {
-          ...testFocusNodeState(focusNode, {
-            properties: [property],
-          }),
-        },
-      })
-
-      // when
-      const after = updateComponentState(state, {
-        focusNode,
-        property: property.shape,
-        object,
-        newState: {
-          bar: { bar: 'baz' },
-        },
-      })
-
-      // then
-      const propertyState = after.focusNodes[focusNode.value].properties[0]
-      expect(propertyState.objects[0].componentState).to.deep.equal({
-        foo: 'bar',
-        bar: { bar: 'baz' },
-      })
+      expect(propertyState.objects.every(object => object.editorSwitchDisabled === false)).to.be.true
     })
   })
 
@@ -162,7 +87,7 @@ describe('core/models/forms/reducers/editors', () => {
       const objects = Object.values(after.focusNodes)
         .flatMap(focusNode => focusNode.properties)
         .flatMap(property => property.objects)
-      expect(objects).to.containAll((object: PropertyObjectState) => dash.TextFieldEditor.equals(object.selectedEditor))
+      expect(objects.every(object => dash.TextFieldEditor.equals(object.selectedEditor))).to.be.true
     })
 
     it('sets multi editor if matched', () => {
@@ -191,7 +116,7 @@ describe('core/models/forms/reducers/editors', () => {
       // then
       const properties = Object.values(after.focusNodes)
         .flatMap(focusNode => focusNode.properties)
-      expect(properties).to.containAll((prop: PropertyState) => dash.TextFieldEditor.equals(prop.selectedEditor))
+      expect(properties.every(prop => dash.TextFieldEditor.equals(prop.selectedEditor))).to.be.true
     })
 
     it('does not change multi editor if previously selected', () => {
@@ -221,7 +146,7 @@ describe('core/models/forms/reducers/editors', () => {
       // then
       const properties = Object.values(after.focusNodes)
         .flatMap(focusNode => focusNode.properties)
-      expect(properties).to.containAll((prop: PropertyState) => property.selectedEditor === prop.selectedEditor)
+      expect(properties.every(prop => property.selectedEditor === prop.selectedEditor)).to.be.true
     })
 
     it('does not change object editor if previously selected', () => {
@@ -253,7 +178,7 @@ describe('core/models/forms/reducers/editors', () => {
       const objects = Object.values(after.focusNodes)
         .flatMap(focusNode => focusNode.properties)
         .flatMap(prop => prop.objects)
-      expect(objects).to.containAll((obj: PropertyObjectState) => obj.selectedEditor?.value === dash.TextFieldEditor.value)
+      expect(objects.every(obj => obj.selectedEditor?.value === dash.TextFieldEditor.value)).to.be.true
     })
   })
 })

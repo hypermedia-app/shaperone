@@ -60,7 +60,8 @@ export class EffectsPlugin implements Plugin {
       // action type (e.g. routing/change) and we want to trigger _all_ of them ...
       if (effects[type]) {
         effects[type].push(effect)
-      } else {
+      }
+      else {
         effects[type] = [effect]
       }
 
@@ -79,7 +80,8 @@ export class EffectsPlugin implements Plugin {
           const effect = modelEffects[type]
           if (acc[type]) {
             acc[type].push(...effect)
-          } else {
+          }
+          else {
             acc[type] = effect
           }
           return acc

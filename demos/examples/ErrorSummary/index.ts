@@ -1,6 +1,6 @@
-import type { FocusNodeTemplate } from '@hydrofoil/shaperone-wc/templates.js'
-import { decorate } from '@hydrofoil/shaperone-wc/templates.js'
-import { html } from '@hydrofoil/shaperone-wc'
+import type { FocusNodeTemplate } from 'shaperone/templates.js'
+import { decorate } from 'shaperone/templates.js'
+import { html } from 'lit'
 import type { ValidationResult } from '@rdfine/shacl'
 import { shrink } from '@zazuko/prefixes/shrink'
 import rdf from '@zazuko/env/web.js'
@@ -19,7 +19,7 @@ function createMessage(result: ValidationResult) {
 }
 
 type Errors = {
-  focusNodes: Map<Term, { properties: Map<Term, ValidationResult[]>; errors: ValidationResult[] }>
+  focusNodes: Map<Term, { properties: Map<Term, ValidationResult[]>, errors: ValidationResult[] }>
   errors: ValidationResult[]
 }
 
@@ -52,15 +52,18 @@ export const errorSummary = decorate((focusNode: FocusNodeTemplate) => (context,
           const pathErrors = focusNodeErrors.properties.get(result.resultPath.id)
           if (pathErrors) {
             pathErrors.push(result)
-          } else {
+          }
+          else {
             focusNodeErrors.properties.set(result.resultPath.id, [result])
           }
-        } else {
+        }
+        else {
           focusNodeErrors.errors.push(result)
         }
 
         focusNodes.set(result.focusNode, focusNodeErrors)
-      } else {
+      }
+      else {
         errors.push(result)
       }
 
